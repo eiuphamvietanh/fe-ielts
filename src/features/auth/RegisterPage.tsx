@@ -73,6 +73,25 @@ export function RegisterPage() {
           hint="At least 8 characters"
           {...field('password')}
         />
+        <div className="space-y-2 text-body-sm">
+          <label className="flex min-h-11 items-center gap-3">
+            <input type="checkbox" required className="size-5 shrink-0 accent-ink" />
+            <span>
+              I agree to the{' '}
+              <Link className="font-semibold underline" to="/policies/terms" target="_blank">
+                Terms of use
+              </Link>
+              . If I am under 18, my parent or guardian agrees too.
+            </span>
+          </label>
+          <p className="text-muted">
+            The{' '}
+            <Link className="font-semibold underline" to="/policies/privacy" target="_blank">
+              Privacy policy
+            </Link>{' '}
+            explains how we use your data.
+          </p>
+        </div>
         <Button type="submit" size="lg" className="w-full" loading={signUp.isPending}>
           Create account
         </Button>

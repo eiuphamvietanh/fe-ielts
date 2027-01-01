@@ -59,12 +59,21 @@ describe('login', () => {
 })
 
 describe('register', () => {
-  const fill = async () => {
+  const fill = async (agree = true) => {
     await userEvent.type(await screen.findByLabelText('Email'), 'sam@example.com')
     await userEvent.type(screen.getByLabelText('Username'), 'sam')
     await userEvent.type(screen.getByLabelText('Password'), 'secret123')
+    if (agree) await userEvent.click(screen.getByRole('checkbox', { name: /I agree to the Terms of use/ }))
     await userEvent.click(screen.getByRole('button', { name: 'Create account' }))
   }
+
+  it('creates nothing until the terms are accepted', async () => {
+    const api = mockApi({ 'GET /api/auth/me': () => ({ status: 401 }) })
+    renderApp('/register')
+    await fill(false)
+    expect(screen.getByRole('checkbox')).toBeInvalid()
+    expect(api.calls.some((call) => call.method === 'POST')).toBe(false)
+  })
 
   it('creates the account and logs in', async () => {
     const api = mockApi({

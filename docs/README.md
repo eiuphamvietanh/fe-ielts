@@ -11,6 +11,7 @@ Tailwind CSS. The backend is `shark-ielts-be`; its `docs` folder is the source o
 | Exam mode | [exam-mode.md](features/exam-mode.md) |
 | Results | [result.md](features/result.md) |
 | History | [history.md](features/history.md) |
+| Policies and footer | [policies.md](features/policies.md) |
 | Writing and publishing tests | [admin.md](features/admin.md) |
 
 ## Run

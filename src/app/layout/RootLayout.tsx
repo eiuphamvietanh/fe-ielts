@@ -1,5 +1,6 @@
 import { Outlet, ScrollRestoration } from 'react-router'
 import { Navbar } from '../navbar/Navbar'
+import { Footer } from './Footer'
 
 export function RootLayout() {
   return (
@@ -14,10 +15,9 @@ export function RootLayout() {
       <main id="main" className="flex-1">
         <Outlet />
       </main>
-      <footer className="border-t border-line bg-panel px-6 py-8 text-center text-body-sm text-muted">
-        Shark IELTS. Independent practice material, not connected to the official IELTS partners.
-      </footer>
-      <ScrollRestoration />
+      <Footer />
+      {/* The first page of a visit always has the key "default", so use its path instead */}
+      <ScrollRestoration getKey={(location) => (location.key === 'default' ? location.pathname : location.key)} />
     </div>
   )
 }

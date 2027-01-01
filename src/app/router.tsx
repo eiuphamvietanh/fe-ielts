@@ -9,6 +9,7 @@ import { RequireAuth } from '../features/auth/RequireAuth'
 import { AttemptPage } from '../features/attempt/AttemptPage'
 import { HistoryPage } from '../features/history/HistoryPage'
 import { HomePage } from '../features/home/HomePage'
+import { PolicyPage } from '../features/policies/PolicyPage'
 import { PracticePage } from '../features/practice/PracticePage'
 import { ProfilePage } from '../features/profile/ProfilePage'
 import { ResultPage } from '../features/result/ResultPage'
@@ -25,6 +26,7 @@ export const routes: RouteObject[] = [
           { index: true, element: <HomePage /> },
           { path: 'login', element: <LoginPage /> },
           { path: 'register', element: <RegisterPage /> },
+          { path: 'policies/:policy', element: <PolicyPage /> },
           {
             element: <RequireAuth />,
             children: [
