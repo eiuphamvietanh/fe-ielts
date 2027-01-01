@@ -129,6 +129,7 @@ function ResultView({ result, attempt }: { result: Result; attempt: Attempt }) {
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-2">
           <div
             ref={source}
+            data-pane
             tabIndex={0}
             role="region"
             aria-label={reading ? 'Passage' : 'Transcript'}

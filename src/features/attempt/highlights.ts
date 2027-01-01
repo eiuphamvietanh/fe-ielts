@@ -79,15 +79,21 @@ export const textOf = (root: Node, span: Span) => rangesOf(root, span).map(Strin
 
 /** The sentence a span starts in. */
 export function sentenceOf(root: Node, span: Span) {
-  const found = textNodes(root).find(({ end }) => end > span.start)
-  if (!found) return ''
-  const at = span.start - found.start
-  let from = 0
-  for (const sentence of found.node.data.split(/(?<=[.!?]["”’)]?)\s/)) {
-    if (at < from + sentence.length + 1) return sentence.trim()
+  const nodes = textNodes(root)
+  const at = nodes.findIndex(({ end }) => end > span.start)
+  if (at < 0) return ''
+  // A <mark> cuts a paragraph into several text nodes, so join the ones around it.
+  const block = ({ node }: { node: Text }) => node.parentElement?.closest('mark')?.parentElement ?? node.parentElement
+  let [first, last] = [at, at]
+  while (first > 0 && block(nodes[first - 1]) === block(nodes[at])) first--
+  while (last < nodes.length - 1 && block(nodes[last + 1]) === block(nodes[at])) last++
+  const text = nodes.slice(first, last + 1).map(({ node }) => node.data).join('')
+  let from = nodes[first].start
+  for (const sentence of text.split(/(?<=[.!?]["”’)]?)\s/)) {
+    if (span.start < from + sentence.length + 1) return sentence.trim()
     from += sentence.length + 1
   }
-  return found.node.data.trim()
+  return text.trim()
 }
 
 /** False in old browsers, where the test works without highlighting. */

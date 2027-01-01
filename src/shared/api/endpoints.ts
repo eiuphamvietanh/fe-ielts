@@ -1,4 +1,4 @@
-import { ApiError, isStatus, query, request } from './client'
+import { isStatus, query, request } from './client'
 import type {
   AdminTest,
   AdminTestSummary,
@@ -14,11 +14,9 @@ import type {
   QuestionTypeSummary,
   RegisterRequest,
   Result,
-  SaveWordRequest,
   SectionSummary,
   Skill,
   StartAttemptRequest,
-  StudentWord,
   TestRequest,
   TestStatus,
   TestSummary,
@@ -83,28 +81,11 @@ export async function findRunningExam() {
   return items.find((attempt) => attempt.status === 'IN_PROGRESS') ?? null
 }
 
-// ---- Vocabulary. Every call is a 409 while the student has an exam running. ----
-
-/** Words that start with the search. */
-export const searchWords = (search: string) =>
-  request<Page<StudentWord>>(`/api/vocabulary/words${query({ search, size: 50 })}`)
-export const saveWord = (body: SaveWordRequest) => request<void>('/api/vocabulary/mine', { method: 'POST', body })
-
 // ---- Admin ----
 
 export const getAdminTests = (params: { skill?: Skill | ''; status?: TestStatus | '' } & Paging) =>
   request<Page<AdminTestSummary>>(`/api/admin/tests${query(params)}`)
 
-/** The API does not return permissions, so access is found by trying. */
-export async function canViewAdmin() {
-  try {
-    await getAdminTests({ size: 1 })
-    return true
-  } catch (error) {
-    if (error instanceof ApiError && (error.status === 403 || error.status === 401)) return false
-    throw error
-  }
-}
 export const getAdminTest = (id: number) => request<AdminTest>(`/api/admin/tests/${id}`)
 export const createTest = (body: TestRequest) => request<AdminTest>('/api/admin/tests', { method: 'POST', body })
 export const updateTest = (id: number, body: TestRequest) =>

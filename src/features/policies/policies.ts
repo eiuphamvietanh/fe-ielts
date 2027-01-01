@@ -141,7 +141,7 @@ export const POLICIES: Policy[] = [
             'Account: your email, username and password. The password is stored only in a scrambled form that we cannot read.',
             'Profile, if you fill it in: full name, phone number, picture link and target band.',
             'Practice: the tests you start, your answers, scores and times.',
-            'Vocabulary: the words you save, and the sentences where you found them.',
+            'Vocabulary: the words you save, your notes, the sentences where you found them, and your review history.',
             'Security: your internet (IP) address is counted for up to one hour when you log in or register, to stop attacks. Our hosting services may also keep technical logs.',
           ],
           'Please do not put sensitive information, such as health or identity document details, in your answers or profile.',

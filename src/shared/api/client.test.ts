@@ -48,11 +48,13 @@ describe('api client', () => {
     mockApi({
       'GET /a': () => ({ status: 400, body: { errors: { email: 'Bad' } } }),
       'GET /b': () => ({ status: 409, body: { message: 'Not ready', problems: ['Question 1: x'] } }),
+      'GET /e': () => ({ status: 400, body: { message: 'No', problems: [{ row: 2, message: 'word: x' }] } }),
       'GET /c': () => ({ status: 403 }),
       'GET /d': () => 'offline',
     })
     await expect(request('/a')).rejects.toMatchObject({ fieldErrors: { email: 'Bad' } })
     await expect(request('/b')).rejects.toMatchObject({ message: 'Not ready', problems: ['Question 1: x'] })
+    await expect(request('/e')).rejects.toMatchObject({ problems: [], rowProblems: [{ row: 2, message: 'word: x' }] })
     await expect(request('/c')).rejects.toBeInstanceOf(ApiError)
     await expect(request('/d')).rejects.toMatchObject({ status: 0 })
   })

@@ -178,18 +178,77 @@ export type Meaning = {
   synonyms: string[]
   antonyms: string[]
 }
-export type Word = {
-  id: number
+export type PartOfSpeech =
+  | 'NOUN'
+  | 'VERB'
+  | 'ADJECTIVE'
+  | 'ADVERB'
+  | 'PRONOUN'
+  | 'PREPOSITION'
+  | 'CONJUNCTION'
+  | 'DETERMINER'
+  | 'INTERJECTION'
+  | 'PHRASE'
+export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+export type ReviewState = 'NEW' | 'LEARNING' | 'REVIEW' | 'RELEARNING'
+export type Rating = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY'
+
+export type WordRequest = {
   word: string
-  partOfSpeech: string
+  partOfSpeech: PartOfSpeech
   ipa: string | null
   audioUrl: string | null
-  cefrLevel: string | null
+  cefrLevel: CefrLevel | null
   meanings: Meaning[]
 }
-/** myWordId is null if this student has not saved the word. */
+export type Word = WordRequest & { id: number; createdAt: string; updatedAt: string }
+export type DeckSummary = {
+  id: number
+  name: string
+  description: string | null
+  wordCount: number
+  savedCount: number
+}
+/** myWordId is null if this student has not saved the word. Otherwise it is the id of a MyWord, not of the word. */
 export type StudentWord = { word: Word; myWordId: number | null }
+export type MyWord = {
+  id: number
+  word: Word
+  deckId: number | null
+  note: string | null
+  context: string | null
+  sectionId: number | null
+  createdAt: string
+  state: ReviewState
+  dueAt: string
+  lastReviewAt: string | null
+  reviewCount: number
+  lapseCount: number
+}
 export type SaveWordRequest = { wordId: number; note: string | null; context: string | null; sectionId: number | null }
+export type LearnResult = { added: MyWord[]; remainingToday: number }
+export type ReviewQueue = { totalDue: number; items: MyWord[] }
+/** successRate is a percentage, or null without reviews in the last 30 days. */
+export type VocabularyStatistics = {
+  total: number
+  dueNow: number
+  byState: Record<ReviewState, number>
+  reviewsToday: number
+  successRate: number | null
+}
+
+// ---- Vocabulary admin ----
+
+export type DeckStatus = 'DRAFT' | 'PUBLISHED'
+export type DeckRequest = { name: string; description: string | null }
+export type AdminDeck = DeckRequest & {
+  id: number
+  status: DeckStatus
+  wordCount: number
+  createdAt: string
+  updatedAt: string
+}
+export type ImportResult = { created: number; updated: number; addedToDeck: number }
 
 // ---- Admin ----
 

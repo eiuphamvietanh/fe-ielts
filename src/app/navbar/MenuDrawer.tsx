@@ -15,7 +15,8 @@ export function MenuDrawer({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const user = useMe().data
   const logout = useLogout()
-  const isAdmin = useAdminAccess().data === true
+  const managesTests = useAdminAccess('tests').data === true
+  const managesVocabulary = useAdminAccess('vocabulary').data === true
 
   useEffect(() => {
     const dialog = ref.current
@@ -25,13 +26,20 @@ export function MenuDrawer({ onClose }: { onClose: () => void }) {
 
   const links = [
     ...SKILLS.map((item) => ({ to: `/practice/${item.path}`, label: item.name })),
+    { to: '/vocabulary', label: 'Vocabulary' },
     ...(user
       ? [
           { to: '/history', label: 'History' },
           { to: '/profile', label: 'Profile' },
         ]
       : []),
-    ...(user && isAdmin ? [{ to: '/admin/tests', label: 'Manage tests' }] : []),
+    ...(user && managesTests ? [{ to: '/admin/tests', label: 'Manage tests' }] : []),
+    ...(user && managesVocabulary
+      ? [
+          { to: '/admin/words', label: 'Manage words' },
+          { to: '/admin/decks', label: 'Manage decks' },
+        ]
+      : []),
   ]
 
   return (

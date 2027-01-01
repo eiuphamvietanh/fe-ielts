@@ -11,6 +11,7 @@ Tailwind CSS. The backend is `shark-ielts-be`; its `docs` folder is the source o
 | Exam mode | [exam-mode.md](features/exam-mode.md) |
 | Results | [result.md](features/result.md) |
 | History | [history.md](features/history.md) |
+| Vocabulary, for students and admins | [vocabulary.md](features/vocabulary.md) |
 | Policies and footer | [policies.md](features/policies.md) |
 | Writing and publishing tests | [admin.md](features/admin.md) |
 
@@ -38,7 +39,7 @@ placeholders that do not work.
 | `npm run test:e2e` | Browser tests (Playwright). Uses your installed Chrome |
 
 No test needs the backend. Component tests replace `fetch` with `mockApi` in `src/test/render.tsx`. Browser
-tests use `e2e/mock-backend.ts`, which follows the backend's rules on CSRF, sessions, exams and answers. If a
+tests use `e2e/mock-backend.ts`, which follows the backend's rules on CSRF, sessions, exams, answers and vocabulary. If a
 backend rule changes, change it there too.
 
 ## Folders
@@ -54,7 +55,7 @@ backend rule changes, change it there too.
 
 - **CSRF:** the token is read from the cookie before every write, because login changes it. If there is no
   cookie, such as after logout, the client calls `GET /api/auth/me` first.
-- **Errors:** every failure is an `ApiError` with `status`, `message`, `fieldErrors` and `problems`. Status 0
+- **Errors:** every failure is an `ApiError` with `status`, `message`, `fieldErrors`, `problems` and `rowProblems`. Status 0
   means the server could not be reached.
 - **401:** the user becomes logged out, and the login guard opens `/login?next=...`. Login itself is the
   exception.

@@ -60,4 +60,6 @@ test('finds the sentence around a word', () => {
   const root = page('<p>Bees fly. City bees make honey! They rest.</p><p>Next.</p>')
   expect(sentenceOf(root, { start: 15, end: 19 })).toBe('City bees make honey!')
   expect(sentenceOf(root, { start: 42, end: 46 })).toBe('Next.')
+  const marked = page('<p>Bees fly. City <mark>bees make</mark> honey!</p>')
+  expect(sentenceOf(marked, { start: 25, end: 30 })).toBe('City bees make honey!')
 })

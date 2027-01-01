@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useBlocker, useNavigate, useParams } from 'react-router'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
 import { ApiError, errorMessage } from '../../shared/api/client'
 import {
   archiveTest,
@@ -35,6 +35,7 @@ import {
   toRequest,
   TOP,
 } from './test-form'
+import { useUnsavedChanges } from './useUnsavedChanges'
 
 const EMPTY: TestRequest = { title: '', skill: 'READING', sections: [] }
 
@@ -68,18 +69,7 @@ function Editor({ existing }: { existing: AdminTest | null }) {
   const readOnly = existing !== null && existing.status !== 'DRAFT'
   const dirty = !readOnly && JSON.stringify(test) !== saved
 
-  // Unsaved changes: ask before leaving, unless the editor itself is moving on after a save.
-  const leaving = useRef(false)
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) =>
-      dirty && !leaving.current && currentLocation.pathname !== nextLocation.pathname,
-  )
-  useEffect(() => {
-    if (!dirty) return
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault()
-    window.addEventListener('beforeunload', warn)
-    return () => window.removeEventListener('beforeunload', warn)
-  }, [dirty])
+  const { go, dialog } = useUnsavedChanges(dirty)
 
   // Runs after the parts around the target have opened.
   useEffect(() => {
@@ -92,11 +82,6 @@ function Editor({ existing }: { existing: AdminTest | null }) {
   function remember(result: AdminTest) {
     client.setQueryData(['admin-test', result.id], result)
     void client.invalidateQueries({ queryKey: ['admin-tests'] })
-  }
-  async function go(path: string, replace = false) {
-    leaving.current = true
-    await navigate(path, { replace })
-    leaving.current = false
   }
 
   const save = useMutation({
@@ -336,18 +321,7 @@ function Editor({ existing }: { existing: AdminTest | null }) {
           <p>The draft and all its questions are deleted. This cannot be undone.</p>
         </ConfirmDialog>
       )}
-      {blocker.state === 'blocked' && (
-        <ConfirmDialog
-          title="Leave without saving?"
-          confirmLabel="Leave"
-          cancelLabel="Stay"
-          danger
-          onConfirm={() => blocker.proceed()}
-          onClose={() => blocker.reset()}
-        >
-          <p>Your changes to this test are not saved.</p>
-        </ConfirmDialog>
-      )}
+      {dialog}
     </Page>
   )
 }

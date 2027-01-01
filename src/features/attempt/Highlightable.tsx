@@ -17,7 +17,8 @@ import { SelectionPopover, type Panel } from './SelectionPopover'
 
 type Props = {
   marks: Mark[]
-  onChange: (marks: Mark[]) => void
+  /** Null where text can be looked up but not coloured, as on the result page. */
+  onChange: ((marks: Mark[]) => void) | null
   disabled: boolean
   /** For saving words. Null where vocabulary is closed. */
   sectionId: number | null
@@ -28,6 +29,7 @@ type Props = {
 type Target = Span & { top: number; left: number; pinned: boolean; panel: Panel; text: string; context: string }
 
 const BAR = { width: 326, height: 88, gap: 8 }
+const NO_MARKS: Mark[] = []
 
 /** Text the student can colour: select it, or click a highlight, and choose what to do with it. Needs a scrolling `data-pane` around it. */
 export function Highlightable({ marks, onChange, disabled, sectionId, children }: Props) {
@@ -96,7 +98,7 @@ export function Highlightable({ marks, onChange, disabled, sectionId, children }
   }
 
   function choose(color: HighlightColor | null) {
-    if (!target) return
+    if (!target || !onChange) return
     // Recolouring a whole highlight keeps its note.
     const same = existing.find((m) => m.start === target.start && m.end === target.end)
     onChange(paint(marks, target, color, same?.note))
@@ -117,7 +119,7 @@ export function Highlightable({ marks, onChange, disabled, sectionId, children }
       if (e.target instanceof HTMLElement && e.target.matches('input[type="text"], input[type="range"], select, textarea')) return
       const color = HIGHLIGHT_COLORS[Number(e.key) - 1]
       if (e.key === 'Escape') close()
-      else if (color) choose(color)
+      else if (color && onChange) choose(color)
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
@@ -152,14 +154,23 @@ export function Highlightable({ marks, onChange, disabled, sectionId, children }
           sectionId={sectionId}
           panel={target.panel}
           onPanel={openPanel}
-          onColor={choose}
+          onColor={onChange && choose}
           onNote={(note) => {
-            onChange(paint(marks, target, existing[0]?.color ?? HIGHLIGHT_COLORS[0], note))
+            onChange?.(paint(marks, target, existing[0]?.color ?? HIGHLIGHT_COLORS[0], note))
             close()
           }}
         />
       )}
     </div>
+  )
+}
+
+/** Text on a finished test: words can be looked up and saved, and nothing else. */
+export function Lookup({ sectionId, children }: { sectionId: number; children: ReactNode }) {
+  return (
+    <Highlightable marks={NO_MARKS} onChange={null} disabled={false} sectionId={sectionId}>
+      {children}
+    </Highlightable>
   )
 }
 

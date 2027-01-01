@@ -42,8 +42,8 @@ test('saves a word to the vocabulary with its sentence', async ({ page, backend 
   await page.waitForTimeout(400) // the panel must stay open after the selection settles
   await page.getByRole('button', { name: 'Save hive' }).click()
   await expect(page.getByText('Saved', { exact: true })).toBeVisible()
-  expect(backend.vocabulary.get(1)).toMatchObject({
-    wordId: 1,
+  expect(backend.vocabulary.mine[0]).toMatchObject({
+    word: { id: 1 },
     context: expect.stringMatching(/^Today the city has more than two hundred hives.*\.$/),
     sectionId: backend.attempt(id).sections[0].id,
   })

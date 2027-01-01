@@ -17,7 +17,8 @@ type Props = {
   sectionId: number | null
   panel: Panel
   onPanel: (panel: Panel) => void
-  onColor: (color: HighlightColor | null) => void
+  /** Null where text cannot be coloured. Notes belong to colours, so they are hidden too. */
+  onColor: ((color: HighlightColor | null) => void) | null
   onNote: (note: string) => void
 }
 
@@ -40,37 +41,41 @@ export function SelectionPopover(props: Props) {
       }}
       className="absolute z-(--z-dropdown) w-[326px] max-w-full border border-line-strong bg-panel p-1 text-body-sm shadow-overlay"
     >
-      <div role="toolbar" aria-label="Highlight colour" className="flex flex-wrap gap-1">
-        {HIGHLIGHT_COLORS.map((color, i) => (
-          <button
-            key={color}
-            type="button"
-            title={`${color[0].toUpperCase()}${color.slice(1)} (${i + 1})`}
-            aria-label={`Highlight ${color}`}
-            aria-pressed={existing.length === 1 && existing[0].color === color}
-            onClick={() => onColor(color)}
-            style={{ background: `var(--color-mark-${color})` }}
-            className="size-9 border border-line-strong hover:border-ink aria-pressed:border-3 aria-pressed:border-ink"
-          />
-        ))}
-        {existing.length > 0 && (
-          <button
-            type="button"
-            title="Remove highlight"
-            aria-label="Remove highlight"
-            onClick={() => onColor(null)}
-            className="inline-flex size-9 items-center justify-center hover:bg-accent-soft"
-          >
-            <Eraser className="size-5" aria-hidden />
-          </button>
-        )}
-      </div>
+      {onColor && (
+        <div role="toolbar" aria-label="Highlight colour" className="flex flex-wrap gap-1">
+          {HIGHLIGHT_COLORS.map((color, i) => (
+            <button
+              key={color}
+              type="button"
+              title={`${color[0].toUpperCase()}${color.slice(1)} (${i + 1})`}
+              aria-label={`Highlight ${color}`}
+              aria-pressed={existing.length === 1 && existing[0].color === color}
+              onClick={() => onColor(color)}
+              style={{ background: `var(--color-mark-${color})` }}
+              className="size-9 border border-line-strong hover:border-ink aria-pressed:border-3 aria-pressed:border-ink"
+            />
+          ))}
+          {existing.length > 0 && (
+            <button
+              type="button"
+              title="Remove highlight"
+              aria-label="Remove highlight"
+              onClick={() => onColor(null)}
+              className="inline-flex size-9 items-center justify-center hover:bg-accent-soft"
+            >
+              <Eraser className="size-5" aria-hidden />
+            </button>
+          )}
+        </div>
+      )}
       {oldNote && panel !== 'note' && <p className="max-h-32 overflow-y-auto px-2 pt-2 whitespace-pre-wrap">{oldNote}</p>}
       <div className="mt-1 flex flex-wrap gap-1">
-        <PanelButton open={panel === 'note'} onClick={() => onPanel(panel === 'note' ? null : 'note')}>
-          <StickyNote className="size-4" aria-hidden />
-          {oldNote ? 'Edit note' : 'Add note'}
-        </PanelButton>
+        {onColor && (
+          <PanelButton open={panel === 'note'} onClick={() => onPanel(panel === 'note' ? null : 'note')}>
+            <StickyNote className="size-4" aria-hidden />
+            {oldNote ? 'Edit note' : 'Add note'}
+          </PanelButton>
+        )}
         {sectionId !== null && (
           <PanelButton open={panel === 'vocabulary'} onClick={() => onPanel(panel === 'vocabulary' ? null : 'vocabulary')}>
             <BookPlus className="size-4" aria-hidden />

@@ -5,6 +5,7 @@ import { formatSeconds } from '../../shared/config/labels'
 import { Alert } from '../../shared/ui/Alert'
 import { Button } from '../../shared/ui/Button'
 import { AudioPlayer } from '../attempt/AudioPlayer'
+import { Lookup } from '../attempt/Highlightable'
 import { findQuote } from './find-quote'
 
 export type ShownEvidence = Evidence & { number: number }
@@ -32,16 +33,18 @@ function Highlighted({ text, quote, block = 'center' }: { text: string; quote: s
 
 export function PassageEvidence({ section, shown }: { section: SectionView; shown: ShownEvidence | null }) {
   return (
-    <div className="space-y-5 text-passage">
-      {section.paragraphs.map((p, i) => (
-        <div key={i} className="flex gap-4">
-          {p.label && <strong className="w-5 shrink-0">{p.label}</strong>}
-          <p className="whitespace-pre-line">
-            <Highlighted text={p.text ?? ''} quote={shown && shown.paragraph === p.label ? shown.quote : null} />
-          </p>
-        </div>
-      ))}
-    </div>
+    <Lookup sectionId={section.id}>
+      <div className="space-y-5 text-passage">
+        {section.paragraphs.map((p, i) => (
+          <div key={i} className="flex gap-4">
+            {p.label && <strong className="w-5 shrink-0">{p.label}</strong>}
+            <p className="whitespace-pre-line">
+              <Highlighted text={p.text ?? ''} quote={shown && shown.paragraph === p.label ? shown.quote : null} />
+            </p>
+          </div>
+        ))}
+      </div>
+    </Lookup>
   )
 }
 
@@ -110,9 +113,11 @@ export function TranscriptEvidence({ section, transcript, shown, all }: Transcri
           )}
         </div>
       )}
-      <p className="text-passage whitespace-pre-line">
-        <Highlighted text={transcript ?? 'There is no transcript.'} quote={(spoken ?? shown)?.quote ?? null} block={spoken ? 'nearest' : 'center'} />
-      </p>
+      <Lookup sectionId={section.id}>
+        <p className="text-passage whitespace-pre-line">
+          <Highlighted text={transcript ?? 'There is no transcript.'} quote={(spoken ?? shown)?.quote ?? null} block={spoken ? 'nearest' : 'center'} />
+        </p>
+      </Lookup>
     </>
   )
 }

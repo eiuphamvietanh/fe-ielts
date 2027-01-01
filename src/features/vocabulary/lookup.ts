@@ -1,5 +1,5 @@
-import { searchWords } from '../../shared/api/endpoints'
 import type { StudentWord } from '../../shared/api/types'
+import { searchWords } from '../../shared/api/vocabulary'
 
 /** The selected text, then the forms a dictionary may list it under: "hives" is "hive", "studied" is "study". */
 export function lookupForms(text: string): string[] {
@@ -15,7 +15,7 @@ export function lookupForms(text: string): string[] {
 /** The API searches by how a word starts, so only exact words are kept. */
 export async function lookUp(text: string): Promise<StudentWord[]> {
   for (const form of lookupForms(text)) {
-    const { items } = await searchWords(form)
+    const { items } = await searchWords({ search: form, size: 50 })
     const found = items.filter((item) => item.word.word.toLowerCase() === form)
     if (found.length > 0) return found
   }

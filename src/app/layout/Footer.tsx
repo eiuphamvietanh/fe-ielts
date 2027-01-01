@@ -35,6 +35,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to="/vocabulary" className={linkClasses}>
+                Vocabulary
+              </Link>
+            </li>
           </ul>
           {SITE.contactEmail && (
             <a href={`mailto:${SITE.contactEmail}`} className={linkClasses}>

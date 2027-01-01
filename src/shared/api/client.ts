@@ -1,17 +1,23 @@
-type ErrorBody = { message?: string; errors?: Record<string, string>; problems?: string[] }
+/** `row` counts from 1. */
+export type RowProblem = { row: number; message: string }
+type ErrorBody = { message?: string; errors?: Record<string, string>; problems?: (string | RowProblem)[] }
 
 export class ApiError extends Error {
   /** 0 means the server could not be reached. */
   readonly status: number
   readonly fieldErrors: Record<string, string>
+  /** Why a test cannot be published. */
   readonly problems: string[]
+  /** Why words cannot be imported. */
+  readonly rowProblems: RowProblem[]
 
   constructor(status: number, body: ErrorBody = {}) {
     super(body.message ?? defaultMessage(status, body))
     this.name = 'ApiError'
     this.status = status
     this.fieldErrors = body.errors ?? {}
-    this.problems = body.problems ?? []
+    this.problems = (body.problems ?? []).filter((p) => typeof p === 'string')
+    this.rowProblems = (body.problems ?? []).filter((p) => typeof p === 'object')
   }
 }
 
@@ -21,6 +27,7 @@ function defaultMessage(status: number, body: ErrorBody) {
   if (status === 401) return 'Please log in to continue.'
   if (status === 403) return 'You do not have access to this.'
   if (status === 404) return 'This could not be found.'
+  if (status === 429) return 'Too many requests. Wait a moment and try again.'
   if (status === 400) return 'The server could not accept this request.'
   return 'Something went wrong on the server. Please try again.'
 }
