@@ -62,7 +62,7 @@ test('fits a phone, with tabs for the passage and the questions', async ({ page,
   const id = backend.begin('READING', 'PRACTICE')
   await page.goto(`/attempts/${id}`)
   await expect(page.getByRole('region', { name: 'Passage' })).toBeVisible()
-  await page.getByRole('button', { name: 'questions', exact: true }).click()
+  await page.getByRole('button', { name: 'Questions', exact: true }).click()
   await expect(page.getByRole('group', { name: /Most of Halden/ })).toBeVisible()
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
   expect(overflow).toBeLessThanOrEqual(0)

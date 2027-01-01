@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import type { SectionView } from '../../shared/api/types'
 import { Alert } from '../../shared/ui/Alert'
+import { AudioPlayer } from './AudioPlayer'
+import { usePreloadedAudio } from './preload-audio'
 
 /** The practice player: pause, move and replay freely. */
-export function SectionAudio({ section }: { section: SectionView }) {
+export function SectionAudio({ section, nextUrl }: { section: SectionView; nextUrl?: string | null }) {
+  usePreloadedAudio(nextUrl)
   const [failed, setFailed] = useState(false)
   if (!section.audioUrl) return <p className="text-body-sm text-muted">This part has no recording.</p>
   if (failed) {
@@ -17,13 +20,10 @@ export function SectionAudio({ section }: { section: SectionView }) {
     )
   }
   return (
-    <audio
-      controls
-      preload="metadata"
+    <AudioPlayer
       src={section.audioUrl}
-      aria-label={`Recording for part ${section.order}`}
+      label={`Recording for part ${section.order}`}
       onError={() => setFailed(true)}
-      className="w-full"
     />
   )
 }

@@ -1,30 +1,36 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
-import { Eraser } from 'lucide-react'
 import {
   canHighlight,
+  draw,
   drawMarks,
   HIGHLIGHT_COLORS,
   paint,
   rangesOf,
+  sentenceOf,
   spanOf,
+  textOf,
   type HighlightColor,
   type Mark,
   type Span,
 } from './highlights'
+import { SelectionPopover, type Panel } from './SelectionPopover'
 
 type Props = {
   marks: Mark[]
   onChange: (marks: Mark[]) => void
   disabled: boolean
+  /** For saving words. Null where vocabulary is closed. */
+  sectionId: number | null
   children: ReactNode
 }
 
-type Target = Span & { top: number; left: number; clicked: boolean }
+/** `pinned` targets stay when the browser's selection goes, such as after a click or while writing a note. */
+type Target = Span & { top: number; left: number; pinned: boolean; panel: Panel; text: string; context: string }
 
-const BAR = { width: 326, height: 46, gap: 8 }
+const BAR = { width: 326, height: 88, gap: 8 }
 
-/** Text the student can colour: select it, or click a highlight, and choose from the bar. Needs a scrolling `data-pane` around it. */
-export function Highlightable({ marks, onChange, disabled, children }: Props) {
+/** Text the student can colour: select it, or click a highlight, and choose what to do with it. Needs a scrolling `data-pane` around it. */
+export function Highlightable({ marks, onChange, disabled, sectionId, children }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLDivElement>(null)
@@ -35,6 +41,11 @@ export function Highlightable({ marks, onChange, disabled, children }: Props) {
     if (content.current && canHighlight()) return drawMarks(content.current, marks)
   }, [marks])
 
+  // Writing a note takes the browser's selection away, so the text is marked in another way.
+  useLayoutEffect(() => {
+    if (content.current && target?.panel && open) return draw(content.current, target, 'pending')
+  }, [target, open])
+
   useEffect(() => {
     if (disabled || !canHighlight()) return
     let timer = 0
@@ -44,8 +55,12 @@ export function Highlightable({ marks, onChange, disabled, children }: Props) {
       const range = selection?.rangeCount && !selection.isCollapsed ? selection.getRangeAt(0) : null
       const root = content.current
       const span = root && range && root.contains(range.startContainer) ? spanOf(root, range) : null
-      if (span) setTarget(place(box.current!, root!, span, false))
-      else setTarget((t) => (t?.clicked ? t : null))
+      // The same text again must not close an open panel.
+      if (span) {
+        const next = place(box.current!, root!, span, false)
+        setTarget((t) => (t?.pinned && t.start === span.start && t.end === span.end ? t : next))
+      }
+      else setTarget((t) => (t?.pinned ? t : null))
     }
     // Waits for the selection to settle: on phones it changes with every move of a handle.
     const soon = () => {
@@ -74,9 +89,17 @@ export function Highlightable({ marks, onChange, disabled, children }: Props) {
     }
   }, [disabled])
 
+  const existing = target ? marks.filter((m) => m.start < target.end && m.end > target.start) : []
+
+  function openPanel(next: Panel) {
+    if (target) setTarget({ ...target, panel: next, pinned: true })
+  }
+
   function choose(color: HighlightColor | null) {
     if (!target) return
-    onChange(paint(marks, target, color))
+    // Recolouring a whole highlight keeps its note.
+    const same = existing.find((m) => m.start === target.start && m.end === target.end)
+    onChange(paint(marks, target, color, same?.note))
     close()
   }
 
@@ -91,7 +114,7 @@ export function Highlightable({ marks, onChange, disabled, children }: Props) {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return
-      if (e.target instanceof HTMLElement && e.target.matches('input[type="text"], input[type="range"], select')) return
+      if (e.target instanceof HTMLElement && e.target.matches('input[type="text"], input[type="range"], select, textarea')) return
       const color = HIGHLIGHT_COLORS[Number(e.key) - 1]
       if (e.key === 'Escape') close()
       else if (color) choose(color)
@@ -109,10 +132,9 @@ export function Highlightable({ marks, onChange, disabled, children }: Props) {
         (r) => e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom,
       ),
     )
-    if (mark) setTarget(place(box.current!, root, mark, true))
+    if (!mark) return
+    setTarget(place(box.current!, root, mark, true))
   }
-
-  const existing = target ? marks.filter((m) => m.start < target.end && m.end > target.start) : []
 
   return (
     <div ref={box} className="relative">
@@ -120,38 +142,22 @@ export function Highlightable({ marks, onChange, disabled, children }: Props) {
         {children}
       </div>
       {open && (
-        <div
+        <SelectionPopover
+          key={`${target.start}-${target.end}`}
           ref={bar}
-          role="toolbar"
-          aria-label="Highlight colour"
-          onMouseDown={(e) => e.preventDefault()} // keeps the text selected
-          style={{ top: target.top, left: target.left }}
-          className="absolute z-(--z-dropdown) flex gap-1 border border-line-strong bg-panel p-1 shadow-overlay"
-        >
-          {HIGHLIGHT_COLORS.map((color, i) => (
-            <button
-              key={color}
-              type="button"
-              title={`${color[0].toUpperCase()}${color.slice(1)} (${i + 1})`}
-              aria-label={`Highlight ${color}`}
-              aria-pressed={existing.length === 1 && existing[0].color === color}
-              onClick={() => choose(color)}
-              style={{ background: `var(--color-mark-${color})` }}
-              className="size-9 border border-line-strong hover:border-ink aria-pressed:border-3 aria-pressed:border-ink"
-            />
-          ))}
-          {existing.length > 0 && (
-            <button
-              type="button"
-              title="Remove highlight"
-              aria-label="Remove highlight"
-              onClick={() => choose(null)}
-              className="inline-flex size-9 items-center justify-center hover:bg-accent-soft"
-            >
-              <Eraser className="size-5" aria-hidden />
-            </button>
-          )}
-        </div>
+          position={{ top: target.top, left: target.left }}
+          existing={existing}
+          text={target.text}
+          context={target.context}
+          sectionId={sectionId}
+          panel={target.panel}
+          onPanel={openPanel}
+          onColor={choose}
+          onNote={(note) => {
+            onChange(paint(marks, target, existing[0]?.color ?? HIGHLIGHT_COLORS[0], note))
+            close()
+          }}
+        />
       )}
     </div>
   )
@@ -162,19 +168,23 @@ const pane = (box: HTMLElement) => box.closest<HTMLElement>('[data-pane]')!
 const rectsOf = (root: Node, span: Span) => rangesOf(root, span).flatMap((range) => [...range.getClientRects()])
 
 /** Under the text if it fits there, else above it, and always in view. */
-function place(box: HTMLElement, root: Node, { start, end }: Span, clicked: boolean): Target | null {
+function place(box: HTMLElement, root: Node, { start, end }: Span, pinned: boolean): Target | null {
   const rects = rectsOf(root, { start, end })
   const last = rects.at(-1)
   if (!last) return null
   const origin = box.getBoundingClientRect()
   const view = pane(box).getBoundingClientRect()
-  const lowest = view.bottom - BAR.height - BAR.gap
+  const height = BAR.height * Math.ceil(BAR.width / origin.width) // it wraps in a narrow pane
+  const lowest = view.bottom - height - BAR.gap
   const below = last.bottom + BAR.gap
-  const top = below <= lowest ? below : rects[0].top - BAR.height - BAR.gap
+  const top = below <= lowest ? below : rects[0].top - height - BAR.gap
   return {
     start,
     end,
-    clicked,
+    pinned,
+    panel: null,
+    text: textOf(root, { start, end }),
+    context: sentenceOf(root, { start, end }),
     top: Math.max(view.top + BAR.gap, Math.min(top, lowest)) - origin.top,
     left: Math.max(0, Math.min(last.left - origin.left, origin.width - BAR.width)),
   }

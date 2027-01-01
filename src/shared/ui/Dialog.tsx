@@ -27,7 +27,7 @@ export function Dialog({ title, onClose, children, className }: Props) {
         onClose()
       }}
       className={cn(
-        'm-auto max-h-[90dvh] w-[min(32rem,calc(100vw-2rem))] overflow-y-auto rounded-modal bg-panel p-6 text-ink shadow-modal backdrop:bg-ink/60 sm:p-8',
+        'm-auto max-h-[90dvh] w-[min(32rem,calc(100vw-2rem))] overflow-y-auto rounded-modal bg-panel p-6 text-ink shadow-modal backdrop:bg-black/60 sm:p-8',
         className,
       )}
     >

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { HIGHLIGHT_COLORS, paint, rangesOf, spanOf, type Mark } from './highlights'
+import { HIGHLIGHT_COLORS, paint, rangesOf, sentenceOf, spanOf, type Mark } from './highlights'
 
 const yellow: Mark = { start: 10, end: 20, color: 'yellow' }
 
@@ -47,4 +47,17 @@ test('ignores spaces at the ends and empty selections', () => {
   expect(spanOf(root, range)).toEqual({ start: 1, end: 5 })
   range.setEnd(root.querySelector('p')!.firstChild!, 1)
   expect(spanOf(root, range)).toBeNull()
+})
+
+test('a note stays with its text, once', () => {
+  const noted: Mark = { ...yellow, note: 'why?' }
+  expect(paint([noted], { start: 13, end: 16 }, 'blue').map((m) => m.note)).toEqual(['why?', undefined, undefined])
+  expect(paint([noted], { start: 10, end: 20 }, 'blue', 'why?')).toEqual([{ start: 10, end: 20, color: 'blue', note: 'why?' }])
+  expect(paint([noted], { start: 20, end: 25 }, 'yellow')).toHaveLength(2)
+})
+
+test('finds the sentence around a word', () => {
+  const root = page('<p>Bees fly. City bees make honey! They rest.</p><p>Next.</p>')
+  expect(sentenceOf(root, { start: 15, end: 19 })).toBe('City bees make honey!')
+  expect(sentenceOf(root, { start: 42, end: 46 })).toBe('Next.')
 })

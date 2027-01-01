@@ -7,6 +7,8 @@ because the result has no question text.
 - Right and wrong are shown with a word and an icon as well as colour.
 - **Evidence:** Reading highlights the quote in its paragraph. Listening highlights it in the transcript and can
   play only that part. The search ignores differences in spaces, as the backend's publish check does.
+- While a recording plays, the answer being spoken is marked in the transcript. The transcript has no times, so this uses
+  the times of each answer's evidence. It can be switched off.
 - Results are not cached. While an exam runs, the server hides results for the same test and the page shows its
   message.
 - In a "Choose TWO" or any-order set, the explanation belongs to the answer that was matched, so explanations

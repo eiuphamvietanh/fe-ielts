@@ -3,19 +3,23 @@ export type HighlightColor = (typeof HIGHLIGHT_COLORS)[number]
 
 /** Characters `start` to `end` of the text in one passage or one set of questions. */
 export type Span = { start: number; end: number }
-export type Mark = Span & { color: HighlightColor }
+export type Mark = Span & { color: HighlightColor; note?: string }
+
+export const NOTE_LENGTH = 300
 
 /** Colours a span, replacing what was there. A null colour removes the highlight. */
-export function paint(marks: Mark[], { start, end }: Span, color: HighlightColor | null): Mark[] {
-  const next = marks.flatMap((m) => [
-    { ...m, end: Math.min(m.end, start) },
-    { ...m, start: Math.max(m.start, end) },
-  ])
-  if (color) next.push({ start, end, color })
+export function paint(marks: Mark[], { start, end }: Span, color: HighlightColor | null, note?: string): Mark[] {
+  const next: Mark[] = marks.flatMap((m) => {
+    const before = { ...m, end: Math.min(m.end, start) }
+    const after = { ...m, start: Math.max(m.start, end) }
+    if (before.start < before.end) delete after.note // a note stays in one place when its text is split
+    return [before, after]
+  })
+  if (color) next.push({ start, end, color, ...(note && { note }) })
   const merged: Mark[] = []
   for (const mark of next.filter((m) => m.start < m.end).sort((a, b) => a.start - b.start)) {
     const last = merged.at(-1)
-    if (last && last.end === mark.start && last.color === mark.color) last.end = mark.end
+    if (last && last.end === mark.start && last.color === mark.color && !last.note && !mark.note) last.end = mark.end
     else merged.push({ ...mark })
   }
   return merged
@@ -71,19 +75,35 @@ export function rangesOf(root: Node, span: Span): Range[] {
     })
 }
 
+export const textOf = (root: Node, span: Span) => rangesOf(root, span).map(String).join(' ').replace(/\s+/g, ' ')
+
+/** The sentence a span starts in. */
+export function sentenceOf(root: Node, span: Span) {
+  const found = textNodes(root).find(({ end }) => end > span.start)
+  if (!found) return ''
+  const at = span.start - found.start
+  let from = 0
+  for (const sentence of found.node.data.split(/(?<=[.!?]["”’)]?)\s/)) {
+    if (at < from + sentence.length + 1) return sentence.trim()
+    from += sentence.length + 1
+  }
+  return found.node.data.trim()
+}
+
 /** False in old browsers, where the test works without highlighting. */
 export const canHighlight = () => typeof Highlight !== 'undefined' && typeof CSS !== 'undefined' && 'highlights' in CSS
 
 /** Shows the marks without changing the page's elements. Returns the undo. */
 export function drawMarks(root: Node, marks: Mark[]) {
-  const drawn = marks.flatMap(({ color, ...span }) => {
-    const name = `mark-${color}`
-    const highlight = CSS.highlights.get(name) ?? new Highlight()
-    CSS.highlights.set(name, highlight)
-    return rangesOf(root, span).map((range) => {
-      highlight.add(range)
-      return () => highlight.delete(range)
-    })
-  })
-  return () => drawn.forEach((undo) => undo())
+  const undo = marks.flatMap((m) => [draw(root, m, m.color), ...(m.note ? [draw(root, m, 'note')] : [])])
+  return () => undo.forEach((u) => u())
+}
+
+/** Styles a span as `::highlight(mark-<name>)`. */
+export function draw(root: Node, span: Span, name: string) {
+  const highlight = CSS.highlights.get(`mark-${name}`) ?? new Highlight()
+  CSS.highlights.set(`mark-${name}`, highlight)
+  const ranges = rangesOf(root, span)
+  ranges.forEach((range) => highlight.add(range))
+  return () => ranges.forEach((range) => highlight.delete(range))
 }

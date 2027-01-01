@@ -20,8 +20,12 @@ the attempt to tell them apart, and tries again if it is still running. Without 
 ## Recording
 
 It starts from a button, because browsers block automatic sound. It plays each part once, in order, and volume
-is the only control. The position is in `localStorage`, so a refresh continues from the same second. This only
+is the only control. The position is in `localStorage`, so a refresh continues from the same second. The next part loads in the
+background. After the last part, a final review shows the time left. This only
 discourages replaying: a determined student can still open the audio link.
+
+The review lasts two minutes only if the recordings fill 30 minutes: the backend always ends a Listening exam after 32
+minutes and refuses to end it earlier.
 
 ## Quitting
 

@@ -10,11 +10,12 @@ const CONTENT = {
 export function SaveStatusText({ status }: { status: SaveStatus }) {
   const content = status === 'idle' ? null : CONTENT[status]
   return (
-    <p role="status" className="flex min-w-20 items-center gap-1.5 text-body-sm">
+    <p role="status" className="flex items-center md:min-w-20 gap-1.5 text-body-sm">
       {content && (
         <>
           <content.Icon className="size-4" aria-hidden />
-          {content.text}
+          {/* Phones have room for the icon only, unless something is wrong */}
+          <span className={status === 'retrying' ? 'max-md:w-16' : 'max-md:sr-only'}>{content.text}</span>
         </>
       )}
     </p>

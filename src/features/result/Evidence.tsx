@@ -4,18 +4,19 @@ import type { Evidence, SectionView } from '../../shared/api/types'
 import { formatSeconds } from '../../shared/config/labels'
 import { Alert } from '../../shared/ui/Alert'
 import { Button } from '../../shared/ui/Button'
+import { AudioPlayer } from '../attempt/AudioPlayer'
 import { findQuote } from './find-quote'
 
 export type ShownEvidence = Evidence & { number: number }
 
-function Highlighted({ text, quote }: { text: string; quote: string | null }) {
+function Highlighted({ text, quote, block = 'center' }: { text: string; quote: string | null; block?: ScrollLogicalPosition }) {
   const ref = useRef<HTMLElement>(null)
   const found = findQuote(text, quote)
   const start = found?.[0]
 
   useEffect(() => {
-    if (start !== undefined) ref.current?.scrollIntoView({ block: 'center' })
-  }, [start, quote])
+    if (start !== undefined) ref.current?.scrollIntoView({ block })
+  }, [start, quote, block])
 
   if (!found) return text
   return (
@@ -44,12 +45,19 @@ export function PassageEvidence({ section, shown }: { section: SectionView; show
   )
 }
 
-type TranscriptProps = { section: SectionView; transcript: string | null; shown: ShownEvidence | null }
+type TranscriptProps = { section: SectionView; transcript: string | null; shown: ShownEvidence | null; all: ShownEvidence[] }
 
-export function TranscriptEvidence({ section, transcript, shown }: TranscriptProps) {
+export function TranscriptEvidence({ section, transcript, shown, all }: TranscriptProps) {
   const audio = useRef<HTMLAudioElement>(null)
   const stopAt = useRef<number | null>(null)
   const [failed, setFailed] = useState(false)
+  const [follow, setFollow] = useState(true)
+  const [now, setNow] = useState<number | null>(null) // null while paused
+  // The transcript has no times of its own, so it follows the sentences that hold the answers.
+  const spoken =
+    follow && now !== null
+      ? all.find((e) => e.audioStart !== null && e.audioEnd !== null && now >= e.audioStart && now <= e.audioEnd)
+      : undefined
   const start = shown?.audioStart ?? null
   const end = shown?.audioEnd ?? null
 
@@ -70,22 +78,29 @@ export function TranscriptEvidence({ section, transcript, shown }: TranscriptPro
     <>
       {section.audioUrl && (
         <div className="mb-5 space-y-3">
-          <audio
+          <AudioPlayer
             ref={audio}
-            controls
-            preload="metadata"
             src={section.audioUrl}
-            aria-label={`Recording for part ${section.order}`}
+            label={`Recording for part ${section.order}`}
             onError={() => setFailed(true)}
             onPlaying={() => setFailed(false)}
-            onTimeUpdate={(e) => {
-              if (stopAt.current !== null && e.currentTarget.currentTime >= stopAt.current) {
+            onTime={(seconds, playing) => {
+              setNow(playing ? seconds : null)
+              if (stopAt.current !== null && seconds >= stopAt.current) {
                 stopAt.current = null
-                e.currentTarget.pause()
+                audio.current?.pause()
               }
             }}
-            className="w-full"
           />
+          <label className="flex min-h-11 w-fit cursor-pointer items-center gap-3 text-body-sm">
+            <input
+              type="checkbox"
+              checked={follow}
+              onChange={(e) => setFollow(e.target.checked)}
+              className="size-4 accent-ink"
+            />
+            Mark each answer in the transcript as it is spoken
+          </label>
           {failed && <Alert tone="warning">The recording could not be loaded.</Alert>}
           {shown && start !== null && end !== null && (
             <Button variant="outline" size="sm" onClick={() => void playClip()}>
@@ -96,7 +111,7 @@ export function TranscriptEvidence({ section, transcript, shown }: TranscriptPro
         </div>
       )}
       <p className="text-passage whitespace-pre-line">
-        <Highlighted text={transcript ?? 'There is no transcript.'} quote={shown?.quote ?? null} />
+        <Highlighted text={transcript ?? 'There is no transcript.'} quote={(spoken ?? shown)?.quote ?? null} block={spoken ? 'nearest' : 'center'} />
       </p>
     </>
   )

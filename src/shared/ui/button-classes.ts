@@ -1,11 +1,11 @@
 import { cn } from "../lib/cn";
 
 const variantStyles = {
-    primary: "bg-accent text-white hover:bg-accent-hover",
+    primary: "bg-accent text-inverse hover:bg-accent-hover",
     secondary: "bg-accent-soft text-accent hover:bg-line",
     outline: "border border-line-strong bg-panel text-ink hover:border-ink",
     light: "bg-white text-ink hover:bg-accent-soft",
-    danger: "bg-danger text-white hover:bg-danger-hover",
+    danger: "bg-danger text-inverse hover:bg-danger-hover",
 };
 
 const sizeStyles = {

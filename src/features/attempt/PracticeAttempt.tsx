@@ -11,9 +11,11 @@ import { Button } from '../../shared/ui/Button'
 import { buttonClasses } from '../../shared/ui/button-classes'
 import { ConfirmDialog } from '../../shared/ui/ConfirmDialog'
 import { AttemptHeader } from './AttemptHeader'
+import { shellProps, useDisplay } from './display'
 import { RejectedAlert } from './RejectedAlert'
 import { SaveStatusText } from './SaveStatusText'
 import { SectionAudio } from './SectionAudio'
+import { TestMenu } from './TestMenu'
 import { TestWorkspace } from './TestWorkspace'
 import { useAnswers } from './useAnswers'
 
@@ -23,6 +25,7 @@ export function PracticeAttempt({ attempt, userId, onEnded }: Props) {
   const navigate = useNavigate()
   const { saver, answers, status, ended, rejected } = useAnswers(attempt, userId)
   const [flags, setFlags] = useStored<number[]>(`flags:${userId}:${attempt.id}`, [])
+  const [display, setDisplay] = useDisplay()
   const [confirming, setConfirming] = useState(false)
   const blank = Object.values(answers).filter((a) => a === null).length
 
@@ -39,15 +42,24 @@ export function PracticeAttempt({ attempt, userId, onEnded }: Props) {
   })
 
   return (
-    <div className="flex h-dvh flex-col">
+    <div {...shellProps(display)}>
       <AttemptHeader attempt={attempt}>
         <SaveStatusText status={status} />
         <Link
           to={`/practice/${skillInfo(attempt.skill).path}`}
-          className={buttonClasses({ variant: 'outline', size: 'sm' })}
+          className={buttonClasses({ variant: 'outline', size: 'sm', className: 'max-md:hidden' })}
         >
           Save and leave
         </Link>
+        <TestMenu
+          display={display}
+          onChange={setDisplay}
+          phoneActions={() => (
+            <Link to={`/practice/${skillInfo(attempt.skill).path}`} className={buttonClasses({ variant: 'outline' })}>
+              Save and leave
+            </Link>
+          )}
+        />
         <Button size="sm" onClick={() => setConfirming(true)}>
           Submit
         </Button>
@@ -61,9 +73,12 @@ export function PracticeAttempt({ attempt, userId, onEnded }: Props) {
           onChange={(changes) => saver.change(changes)}
           flags={flags}
           onFlagsChange={setFlags}
+          vocabulary
           highlightsKey={`highlights:${userId}:${attempt.id}`}
           showTestTitle={attempt.scope === 'QUESTION_TYPE'}
-          renderAudio={(section: SectionView) => <SectionAudio key={section.id} section={section} />}
+          renderAudio={(section: SectionView, next?: SectionView) => (
+            <SectionAudio key={section.id} section={section} nextUrl={next?.audioUrl} />
+          )}
         />
       </main>
       {confirming && (

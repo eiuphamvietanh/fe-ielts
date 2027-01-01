@@ -14,9 +14,11 @@ import type {
   QuestionTypeSummary,
   RegisterRequest,
   Result,
+  SaveWordRequest,
   SectionSummary,
   Skill,
   StartAttemptRequest,
+  StudentWord,
   TestRequest,
   TestStatus,
   TestSummary,
@@ -80,6 +82,13 @@ export async function findRunningExam() {
   const { items } = await getAttempts({ mode: 'EXAM', size: 1 })
   return items.find((attempt) => attempt.status === 'IN_PROGRESS') ?? null
 }
+
+// ---- Vocabulary. Every call is a 409 while the student has an exam running. ----
+
+/** Words that start with the search. */
+export const searchWords = (search: string) =>
+  request<Page<StudentWord>>(`/api/vocabulary/words${query({ search, size: 50 })}`)
+export const saveWord = (body: SaveWordRequest) => request<void>('/api/vocabulary/mine', { method: 'POST', body })
 
 // ---- Admin ----
 

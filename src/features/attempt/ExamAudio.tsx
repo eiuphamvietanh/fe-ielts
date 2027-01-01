@@ -2,16 +2,18 @@ import { useEffect, useRef, useState } from 'react'
 import { Volume2 } from 'lucide-react'
 import type { SectionView } from '../../shared/api/types'
 import { readStored, useStored, writeStored } from '../../shared/lib/useStored'
+import { formatSeconds } from '../../shared/config/labels'
 import { Alert } from '../../shared/ui/Alert'
 import { Button } from '../../shared/ui/Button'
+import { usePreloadedAudio } from './preload-audio'
 
 type Position = { index: number; time: number }
-type Props = { sections: SectionView[]; storageKey: string; locked: boolean }
+type Props = { sections: SectionView[]; storageKey: string; locked: boolean; secondsLeft: number }
 
 const BLOCKED_KEYS: MediaSessionAction[] = ['pause', 'stop', 'seekto', 'seekbackward', 'seekforward', 'previoustrack', 'nexttrack']
 
 /** Plays every part once, in order. Volume is the only control, and a refresh continues from the same second. */
-export function ExamAudio({ sections, storageKey, locked }: Props) {
+export function ExamAudio({ sections, storageKey, locked, secondsLeft }: Props) {
   const parts = sections.filter((s) => s.audioUrl)
   const [start] = useState<Position>(() => readStored(storageKey, { index: 0, time: 0 }))
   const [index, setIndex] = useState(start.index)
@@ -19,6 +21,7 @@ export function ExamAudio({ sections, storageKey, locked }: Props) {
   const [volume, setVolume] = useStored('exam-volume', 1)
   const audio = useRef<HTMLAudioElement>(null)
   const part = parts[index]
+  usePreloadedAudio(parts[index + 1]?.audioUrl)
 
   useEffect(() => {
     if (audio.current) audio.current.volume = volume
@@ -64,7 +67,7 @@ export function ExamAudio({ sections, storageKey, locked }: Props) {
     <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line bg-panel px-4 py-3 sm:px-8">
       {part && (
         <audio
-          key={part.id}
+          // One element for every part: phones only let an element that was started by a tap play on its own.
           ref={audio}
           src={part.audioUrl!}
           preload="auto"
@@ -84,7 +87,14 @@ export function ExamAudio({ sections, storageKey, locked }: Props) {
         />
       )}
       {!part ? (
-        <p role="status">The recording has finished.</p>
+        <>
+          <p role="status">The recording has finished.</p>
+          {!locked && (
+            <p className="font-semibold">
+              Final review: <span className="tabular-nums">{formatSeconds(secondsLeft)}</span> to check your answers
+            </p>
+          )}
+        </>
       ) : locked ? null : status === 'waiting' ? (
         <>
           <Button onClick={() => void play()}>

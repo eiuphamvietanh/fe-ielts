@@ -1,7 +1,9 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { GripVertical } from 'lucide-react'
 import type { GroupView, Option, QuestionView } from '../../shared/api/types'
 import { questionRange } from '../../shared/config/labels'
 import { cn } from '../../shared/lib/cn'
+import { allowDrop, dragOption, droppedOption } from './drag-option'
 import { optionsFor, toggleLetter, usesRadios, type Answers } from './answers'
 import { Template } from './Template'
 import { templateGaps } from './parse-template'
@@ -29,33 +31,43 @@ export function QuestionGroup({ group, answers, locked, onChange }: Props) {
   )
   const gaps = group.template ? templateGaps(group.template) : []
   const multi = group.answerFormat === 'MULTI_CHOICE'
+  const draggable = group.answerFormat === 'SINGLE_CHOICE' && !usesRadios(group) && !locked
   const outsideTemplate = multi ? [] : group.questions.filter((q) => !gaps.includes(q.number))
 
   return (
-    <section aria-label={range} className="space-y-4 border-b border-line pb-8 last:border-0">
-      <GroupIntro group={group} range={range} />
-      {group.template && (
-        <Template
-          template={group.template}
-          renderGap={(number) => {
-            const question = group.questions.find((q) => q.number === number)
-            return question && !multi ? control(question, true) : <strong>({number}) ______</strong>
-          }}
-        />
-      )}
-      {multi && <MultiChoice group={group} answers={answers} locked={locked} range={range} onChange={onChange} />}
-      {outsideTemplate.length > 0 && (
-        <ol className="space-y-5">
-          {outsideTemplate.map((question) => (
-            <li key={question.id}>{control(question, false)}</li>
-          ))}
-        </ol>
-      )}
+    <section aria-label={range} className="@container border-b border-line pb-8 last:border-0">
+      {/* With enough room, a map stays beside its questions */}
+      <div className={cn('grid gap-4', group.imageUrl && '@min-[50rem]:grid-cols-2 @min-[50rem]:gap-8')}>
+        <div className="space-y-4">
+          <GroupIntro group={group} range={range} draggable={draggable} />
+        </div>
+        <div className="min-w-0 space-y-4">
+          {group.template && (
+            <Template
+              template={group.template}
+              renderGap={(number) => {
+                const question = group.questions.find((q) => q.number === number)
+                return question && !multi ? control(question, true) : <strong>({number}) ______</strong>
+              }}
+            />
+          )}
+          {multi && <MultiChoice group={group} answers={answers} locked={locked} range={range} onChange={onChange} />}
+          {outsideTemplate.length > 0 && (
+            <ol className="space-y-5">
+              {outsideTemplate.map((question) => (
+                <li key={question.id}>{control(question, false)}</li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </div>
     </section>
   )
 }
 
-export function GroupIntro({ group, range }: { group: GroupView; range: string }) {
+type IntroProps = { group: GroupView; range: string; draggable?: boolean }
+
+export function GroupIntro({ group, range, draggable = false }: IntroProps) {
   const hasOptionText = group.options.some((o) => o.text)
   return (
     <>
@@ -65,10 +77,23 @@ export function GroupIntro({ group, range }: { group: GroupView; range: string }
       {hasOptionText && group.answerFormat !== 'MULTI_CHOICE' && (
         <div className="border border-line bg-panel p-4">
           <h4 className="text-body-sm font-semibold">Options</h4>
+          {draggable && (
+            <p className="text-body-sm text-muted pointer-coarse:hidden">
+              Drag a letter to a question, or choose it from the question’s list.
+            </p>
+          )}
           <ul className="mt-2 space-y-1">
             {group.options.map((option) => (
               <li key={option.key} className="flex gap-3">
-                <strong className="min-w-6">{option.key}</strong>
+                {/* Only the letter moves, so the text can still be selected */}
+                <strong
+                  draggable={draggable}
+                  onDragStart={(e) => dragOption(e, group, option.key)}
+                  className={cn('inline-flex min-w-6 items-center', draggable && 'min-w-11 cursor-grab active:cursor-grabbing')}
+                >
+                  {draggable && <GripVertical className="size-4 text-muted pointer-coarse:hidden" aria-hidden />}
+                  {option.key}
+                </strong>
                 <span>{option.text}</span>
               </li>
             ))}
@@ -99,6 +124,16 @@ type ControlProps = {
 }
 
 function AnswerControl({ group, question, inText, value, locked, onChange }: ControlProps) {
+  const [over, setOver] = useState(false) // a dragged option is above this question
+  const dropProps = {
+    onDragOver: (e: React.DragEvent) => !locked && setOver(allowDrop(e, group)),
+    onDragLeave: () => setOver(false),
+    onDrop: (e: React.DragEvent) => {
+      const key = droppedOption(e, group)
+      setOver(false)
+      if (key !== null && !locked) onChange(key)
+    },
+  }
   const label = [`Question ${question.number}`, inText ? null : question.prompt].filter(Boolean).join(': ')
 
   if (group.answerFormat === 'SINGLE_CHOICE' && usesRadios(group) && !inText) {
@@ -130,11 +165,12 @@ function AnswerControl({ group, question, inText, value, locked, onChange }: Con
       />
     ) : (
       <select
+        {...(inText && dropProps)}
         aria-label={label}
         disabled={locked}
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value || null)}
-        className={cn(inputClasses, 'max-w-full min-w-24')}
+        className={cn(inputClasses, 'max-w-full min-w-24', over && 'bg-accent-soft outline-3 outline-ink')}
       >
         <option value="">Choose</option>
         {optionsFor(group, question).map((option) => (
@@ -154,7 +190,11 @@ function AnswerControl({ group, question, inText, value, locked, onChange }: Con
     )
   }
   return (
-    <div data-question={question.id} className="flex flex-wrap items-center gap-x-3 gap-y-2">
+    <div
+      data-question={question.id}
+      {...(group.answerFormat === 'SINGLE_CHOICE' && dropProps)}
+      className="flex flex-wrap items-center gap-x-3 gap-y-2"
+    >
       <span>
         <QuestionNumber>{question.number}</QuestionNumber>
         <span className="whitespace-pre-line">{question.prompt}</span>

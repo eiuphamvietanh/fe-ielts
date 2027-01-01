@@ -9,6 +9,12 @@ type Reply = { status: number; body?: unknown }
 
 const EXAM_MINUTES = { LISTENING: 32, READING: 60 }
 const USER = { id: 'u1', email: 'sam@example.com', username: 'sam', status: 'ACTIVE' }
+const DICTIONARY = ['hive', 'hived'].map((word, i) => ({
+  id: i + 1,
+  word,
+  partOfSpeech: 'NOUN',
+  meanings: [{ definition: `The meaning of ${word}`, meaningVi: 'tổ ong' }],
+}))
 const CREATED = '2026-01-01T09:00:00Z'
 
 /** An in-memory copy of the backend's rules, enough to test the frontend in a real browser. */
@@ -22,6 +28,8 @@ export class MockBackend {
   audioSeconds = 60
   requests: { method: string; path: string; body: unknown }[] = []
   attempts: Attempt[] = []
+  /** Word ids this student saved, with the request that saved each. */
+  vocabulary = new Map<number, unknown>()
   tests: StoredTest[] = [stored(1, readingJson), stored(2, listeningJson)]
 
   async install(page: Page) {
@@ -81,6 +89,9 @@ export class MockBackend {
     if (!this.loggedIn) return { status: 401 }
     if (path.startsWith('/api/admin/') && !this.admin) return { status: 403 }
     this.finishExpired()
+    if (path.startsWith('/api/vocabulary/') && this.attempts.some((a) => a.mode === 'EXAM' && a.status === 'IN_PROGRESS')) {
+      return conflict('This is not available during your exam')
+    }
 
     switch (route) {
       case 'GET /api/auth/me':
@@ -88,6 +99,21 @@ export class MockBackend {
       case 'POST /api/auth/logout':
         this.loggedIn = false
         return { status: 204 }
+      case 'GET /api/vocabulary/words':
+        return ok(
+          pageOf(
+            DICTIONARY.filter((w) => w.word.startsWith(param('search') ?? '')).map((word) => ({
+              word,
+              myWordId: this.vocabulary.has(word.id) ? word.id : null,
+            })),
+          ),
+        )
+      case 'POST /api/vocabulary/mine': {
+        const { wordId } = body as { wordId: number }
+        if (this.vocabulary.has(wordId)) return conflict('This word is already in your vocabulary')
+        this.vocabulary.set(wordId, body)
+        return { status: 201, body: { id: wordId } }
+      }
       case 'GET /api/tests':
         return ok(pageOf(this.tests.filter((t) => t.status === 'PUBLISHED' && t.skill === param('skill'))))
       case 'GET /api/attempts':

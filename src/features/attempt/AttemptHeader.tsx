@@ -6,14 +6,14 @@ import { attemptTitle } from './attempt-title'
 
 export function AttemptHeader({ attempt, children }: { attempt: Attempt; children: ReactNode }) {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line bg-panel px-4 py-2 sm:px-8">
+    <header className="flex items-center justify-between gap-x-3 gap-y-2 border-b md:flex-wrap md:gap-x-6 border-line bg-panel px-4 py-2 sm:px-8">
       <div className="min-w-0">
-        <h1 className="truncate font-display text-title">{attemptTitle(attempt)}</h1>
-        <p className="text-body-sm text-muted">
+        <h1 className="truncate font-display text-title max-md:text-body">{attemptTitle(attempt)}</h1>
+        <p className="truncate text-body-sm text-muted max-md:text-caption">
           {skillInfo(attempt.skill).name} · {MODE_NAMES[attempt.mode]} mode
         </p>
       </div>
-      <div className="flex flex-wrap items-center gap-3">{children}</div>
+      <div className="flex shrink-0 items-center gap-2 md:gap-3">{children}</div>
     </header>
   )
 }

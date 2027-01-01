@@ -169,6 +169,28 @@ export type Result = {
   questions: QuestionResult[]
 }
 
+// ---- Vocabulary ----
+
+export type Meaning = {
+  definition: string
+  meaningVi: string | null
+  example: string | null
+  synonyms: string[]
+  antonyms: string[]
+}
+export type Word = {
+  id: number
+  word: string
+  partOfSpeech: string
+  ipa: string | null
+  audioUrl: string | null
+  cefrLevel: string | null
+  meanings: Meaning[]
+}
+/** myWordId is null if this student has not saved the word. */
+export type StudentWord = { word: Word; myWordId: number | null }
+export type SaveWordRequest = { wordId: number; note: string | null; context: string | null; sectionId: number | null }
+
 // ---- Admin ----
 
 export type QuestionDto = {

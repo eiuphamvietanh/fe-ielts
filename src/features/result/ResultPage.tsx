@@ -144,6 +144,10 @@ function ResultView({ result, attempt }: { result: Result; attempt: Attempt }) {
                 section={section}
                 transcript={result.transcripts.find((t) => t.sectionId === section.id)?.transcript ?? null}
                 shown={shown}
+                all={questionsOf([section]).flatMap((q) => {
+                  const marked = byId.get(q.id)
+                  return marked ? [{ ...marked.evidence, number: marked.number }] : []
+                })}
               />
             )}
           </div>

@@ -39,6 +39,7 @@ export function SectionEditor({ id, index, skill, section: s, nextNumber, errors
           <TextField
             label="Recording link"
             type="url"
+            hint="An MP3 or AAC (.m4a) file plays in every browser and on phones."
             maxLength={500}
             value={s.audioUrl ?? ''}
             error={errors('audioUrl')}

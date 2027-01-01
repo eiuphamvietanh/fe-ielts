@@ -29,8 +29,8 @@ export function ZoomImage({ src, alt }: { src: string; alt: string }) {
         className="group relative block cursor-zoom-in border border-line bg-panel"
         aria-label={`Enlarge image: ${alt}`}
       >
-        <img src={src} alt={alt} onError={() => setFailed(true)} className="max-h-96 min-h-24 max-w-full" />
-        <span className="absolute right-2 bottom-2 flex items-center gap-1 bg-ink px-2 py-1 text-caption text-white">
+        <img src={src} alt={alt} onError={() => setFailed(true)} className="max-h-96 min-h-24 max-w-full bg-white object-contain" />
+        <span className="absolute right-2 bottom-2 flex items-center gap-1 bg-ink px-2 py-1 text-caption text-inverse">
           <ZoomIn className="size-4" aria-hidden /> Enlarge
         </span>
       </button>
@@ -52,7 +52,7 @@ export function ZoomImage({ src, alt }: { src: string; alt: string }) {
           </div>
           {/* Focusable, so the arrow keys can scroll it */}
           <div tabIndex={0} role="region" aria-label="Enlarged image" className="mt-4 h-[65dvh] overflow-auto border border-line">
-            <img src={src} alt={alt} className="max-w-none" style={{ width: `${STEPS[step]}%` }} />
+            <img src={src} alt={alt} className="max-w-none bg-white" style={{ width: `${STEPS[step]}%` }} />
           </div>
         </Dialog>
       )}

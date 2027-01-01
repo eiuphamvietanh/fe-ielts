@@ -13,8 +13,10 @@ import { ConfirmDialog } from '../../shared/ui/ConfirmDialog'
 import { AttemptHeader } from './AttemptHeader'
 import { ExamAudio } from './ExamAudio'
 import { finishExam } from './finish-exam'
+import { shellProps, useDisplay } from './display'
 import { RejectedAlert } from './RejectedAlert'
 import { SaveStatusText } from './SaveStatusText'
+import { TestMenu } from './TestMenu'
 import { TestWorkspace } from './TestWorkspace'
 import { useAnswers } from './useAnswers'
 import { useCountdown } from './useCountdown'
@@ -25,6 +27,7 @@ export function ExamAttempt({ attempt, userId, onEnded }: Props) {
   const navigate = useNavigate()
   const { saver, answers, status, ended, rejected } = useAnswers(attempt, userId)
   const [flags, setFlags] = useStored<number[]>(`flags:${userId}:${attempt.id}`, [])
+  const [display, setDisplay] = useDisplay()
   const [confirming, setConfirming] = useState(false)
   const [problem, setProblem] = useState(false)
   const seconds = Math.ceil(useCountdown(attempt) / 1000)
@@ -68,28 +71,44 @@ export function ExamAttempt({ attempt, userId, onEnded }: Props) {
   })
 
   return (
-    <div className="flex h-dvh flex-col">
+    <div {...shellProps(display)}>
       <AttemptHeader attempt={attempt}>
         <SaveStatusText status={status} />
         <p
           role="timer"
           aria-label="Time left"
           className={cn(
-            'flex items-center gap-2 border px-3 py-1 text-title font-bold tabular-nums',
+            'flex items-center gap-2 border px-3 py-1 text-title font-bold tabular-nums max-md:gap-1 max-md:px-2 max-md:text-body',
             seconds <= 300 ? 'border-danger text-danger' : 'border-ink',
           )}
         >
-          <Clock className="size-5" aria-hidden />
+          <Clock className="size-5 max-md:size-4" aria-hidden />
           {formatSeconds(seconds)}
         </p>
-        <Button variant="outline" size="sm" disabled={timeUp} onClick={() => setConfirming(true)}>
+        <TestMenu
+          display={display}
+          onChange={setDisplay}
+          phoneActions={(close) => (
+            <Button
+              variant="outline"
+              disabled={timeUp}
+              onClick={() => {
+                close()
+                setConfirming(true)
+              }}
+            >
+              Quit exam
+            </Button>
+          )}
+        />
+        <Button variant="outline" size="sm" className="max-md:hidden" disabled={timeUp} onClick={() => setConfirming(true)}>
           Quit exam
         </Button>
       </AttemptHeader>
       {/* Always here, so screen readers announce each change once */}
       <div role="status">
         {timeUp ? (
-          <p className="bg-ink px-4 py-3 text-center font-semibold text-white">
+          <p className="bg-ink px-4 py-3 text-center font-semibold text-inverse">
             Time is up. Submitting your answers…
             {problem && ' The server cannot be reached. Keep this page open and we will keep trying.'}
           </p>
@@ -101,7 +120,7 @@ export function ExamAttempt({ attempt, userId, onEnded }: Props) {
       </div>
       <RejectedAlert attempt={attempt} rejected={rejected} />
       {attempt.skill === 'LISTENING' && (
-        <ExamAudio sections={attempt.sections} storageKey={`audio:${userId}:${attempt.id}`} locked={timeUp} />
+        <ExamAudio sections={attempt.sections} storageKey={`audio:${userId}:${attempt.id}`} locked={timeUp} secondsLeft={seconds} />
       )}
       <main className="flex min-h-0 flex-1 flex-col">
         <TestWorkspace

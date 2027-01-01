@@ -151,6 +151,7 @@ describe('exam recording', () => {
     }
     fireEvent.ended(player())
     expect(screen.getByText('The recording has finished.')).toBeInTheDocument()
+    expect(screen.getByText(/Final review/)).toHaveTextContent(/\d+:\d\d to check your answers/)
     expect(player()).toBeNull()
   })
 
