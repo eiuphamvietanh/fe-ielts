@@ -1,0 +1,871 @@
+{
+  "title" : "Sample Reading Test",
+  "skill" : "READING",
+  "sections" : [ {
+    "title" : "Bees above the city",
+    "audioUrl" : null,
+    "transcript" : null,
+    "paragraphs" : [ {
+      "label" : "A",
+      "text" : "When the city of Halden opened its first rooftop apiary in 1998, few residents expected it to last. Today the city has more than two hundred hives, most of them on public buildings such as libraries. The project was started by a retired teacher, Nora Feld, who paid for the first three hives herself."
+    }, {
+      "label" : "B",
+      "text" : "City bees often produce more honey than their country cousins. Parks and balconies offer flowers from early spring until late autumn, while large farms may grow a single crop that blooms for only a few weeks. Tests have also found fewer pesticides in urban honey."
+    }, {
+      "label" : "C",
+      "text" : "Keeping bees on a roof brings problems. Strong wind can cool a hive quickly, so keepers build low wooden screens around them. Water is another concern: without a shallow dish nearby, bees will visit swimming pools and annoy the neighbours. Each hive is inspected every ten days in summer."
+    }, {
+      "label" : "D",
+      "text" : "Selling honey covers only part of the cost. The city council provides training, and local restaurants sponsor individual hives. In return, each sponsor receives a small share of the harvest."
+    } ],
+    "groups" : [ {
+      "questionType" : "TRUE_FALSE_NOT_GIVEN",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "Do the statements agree with the passage?",
+      "firstNumber" : 1,
+      "lastNumber" : 4,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 1,
+        "prompt" : "Most of Halden's hives are on public buildings.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "TRUE" ],
+        "explanation" : "EXPLANATION: the answer is TRUE, because we learn that \"most of them on public buildings\".",
+        "evidenceQuote" : "most of them on public buildings",
+        "evidenceParagraph" : "A",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 2,
+        "prompt" : "The council paid for the first hives.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "FALSE" ],
+        "explanation" : "EXPLANATION: the answer is FALSE, because we learn that \"who paid for the first three hives herself\".",
+        "evidenceQuote" : "who paid for the first three hives herself",
+        "evidenceParagraph" : "A",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : {
+          "NOT GIVEN" : "The passage says who paid."
+        },
+        "anyOrderSet" : null
+      }, {
+        "number" : 3,
+        "prompt" : "City honey has been found to contain fewer pesticides.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "TRUE" ],
+        "explanation" : "EXPLANATION: the answer is TRUE, because we learn that \"Tests have also found fewer pesticides in urban honey.\".",
+        "evidenceQuote" : "Tests have also found fewer pesticides in urban honey.",
+        "evidenceParagraph" : "B",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 4,
+        "prompt" : "Nora Feld had kept bees before 1998.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "NOT GIVEN" ],
+        "explanation" : "EXPLANATION: the answer is NOT GIVEN, because we learn that \"The project was started by a retired teacher, Nora Feld\".",
+        "evidenceQuote" : "The project was started by a retired teacher, Nora Feld",
+        "evidenceParagraph" : "A",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "NOTE_COMPLETION",
+      "answerFormat" : "TEXT",
+      "instructions" : "Write NO MORE THAN TWO WORDS AND/OR A NUMBER.",
+      "firstNumber" : 5,
+      "lastNumber" : 8,
+      "optionReuse" : false,
+      "maxWords" : 2,
+      "numberAllowed" : true,
+      "imageUrl" : null,
+      "template" : "{{5}} cools hives: build {{6}} screens.\nThirst: put out a {{7}}.\nInspect every {{8}} days.",
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 5,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "(strong) wind" ],
+        "explanation" : "EXPLANATION: the answer is (strong) wind, because we learn that \"Strong wind can cool a hive quickly\".",
+        "evidenceQuote" : "Strong wind can cool a hive quickly",
+        "evidenceParagraph" : "C",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 6,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "(low) wooden" ],
+        "explanation" : "EXPLANATION: the answer is (low) wooden, because we learn that \"keepers build low wooden screens\".",
+        "evidenceQuote" : "keepers build low wooden screens",
+        "evidenceParagraph" : "C",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 7,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "shallow dish" ],
+        "explanation" : "EXPLANATION: the answer is shallow dish, because we learn that \"without a shallow dish nearby\".",
+        "evidenceQuote" : "without a shallow dish nearby",
+        "evidenceParagraph" : "C",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 8,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "ten", "10" ],
+        "explanation" : "EXPLANATION: the answer is ten, because we learn that \"inspected every ten days\".",
+        "evidenceQuote" : "inspected every ten days",
+        "evidenceParagraph" : "C",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "MULTIPLE_CHOICE",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "Choose the correct letter, A, B, C or D.",
+      "firstNumber" : 9,
+      "lastNumber" : 10,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 9,
+        "prompt" : "Why do city bees often make more honey?",
+        "options" : [ {
+          "key" : "A",
+          "text" : "Roofs are warmer"
+        }, {
+          "key" : "B",
+          "text" : "Flowers are available for longer"
+        }, {
+          "key" : "C",
+          "text" : "There are more hives"
+        }, {
+          "key" : "D",
+          "text" : "Farms are noisy"
+        } ],
+        "acceptedAnswers" : [ "B" ],
+        "explanation" : "EXPLANATION: the answer is B, because we learn that \"Parks and balconies offer flowers from early spring until late autumn\".",
+        "evidenceQuote" : "Parks and balconies offer flowers from early spring until late autumn",
+        "evidenceParagraph" : "B",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : {
+          "C" : "The number of hives is mentioned, but not as a cause."
+        },
+        "anyOrderSet" : null
+      }, {
+        "number" : 10,
+        "prompt" : "What does each sponsor receive?",
+        "options" : [ {
+          "key" : "A",
+          "text" : "Money"
+        }, {
+          "key" : "B",
+          "text" : "Training"
+        }, {
+          "key" : "C",
+          "text" : "Some honey"
+        }, {
+          "key" : "D",
+          "text" : "A hive"
+        } ],
+        "acceptedAnswers" : [ "C" ],
+        "explanation" : "EXPLANATION: the answer is C, because we learn that \"each sponsor receives a small share of the harvest\".",
+        "evidenceQuote" : "each sponsor receives a small share of the harvest",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "MULTIPLE_CHOICE",
+      "answerFormat" : "MULTI_CHOICE",
+      "instructions" : "Choose TWO letters, A-E.",
+      "firstNumber" : 11,
+      "lastNumber" : 12,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ {
+        "key" : "A",
+        "text" : "Training"
+      }, {
+        "key" : "B",
+        "text" : "Ticket sales"
+      }, {
+        "key" : "C",
+        "text" : "Sponsorship"
+      }, {
+        "key" : "D",
+        "text" : "A bank loan"
+      }, {
+        "key" : "E",
+        "text" : "School donations"
+      } ],
+      "questions" : [ {
+        "number" : 11,
+        "prompt" : "Which TWO kinds of support does the project receive?",
+        "options" : [ ],
+        "acceptedAnswers" : [ "A" ],
+        "explanation" : "EXPLANATION: the answer is A, because we learn that \"The city council provides training\".",
+        "evidenceQuote" : "The city council provides training",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : {
+          "B" : "Ticket sales are never mentioned."
+        },
+        "anyOrderSet" : null
+      }, {
+        "number" : 12,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "C" ],
+        "explanation" : "EXPLANATION: the answer is C, because we learn that \"local restaurants sponsor individual hives\".",
+        "evidenceQuote" : "local restaurants sponsor individual hives",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "SHORT_ANSWER",
+      "answerFormat" : "TEXT",
+      "instructions" : "Write NO MORE THAN TWO WORDS.",
+      "firstNumber" : 13,
+      "lastNumber" : 13,
+      "optionReuse" : false,
+      "maxWords" : 2,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 13,
+        "prompt" : "What was Nora Feld's job?",
+        "options" : [ ],
+        "acceptedAnswers" : [ "(retired) teacher" ],
+        "explanation" : "EXPLANATION: the answer is (retired) teacher, because we learn that \"a retired teacher, Nora Feld\".",
+        "evidenceQuote" : "a retired teacher, Nora Feld",
+        "evidenceParagraph" : "A",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    } ]
+  }, {
+    "title" : "Why we forget names",
+    "audioUrl" : null,
+    "transcript" : null,
+    "paragraphs" : [ {
+      "label" : "A",
+      "text" : "Most people can recall a face long after the name has gone. Faces are rich in detail, and the brain stores them in an area devoted to vision. A name, by contrast, is an arbitrary label that tells us nothing about its owner."
+    }, {
+      "label" : "B",
+      "text" : "In one classroom experiment, volunteers were shown portraits with either a job or a surname. Told that a man was a baker, they remembered the word; told that his name was Baker, they usually forgot it. A job suggests images, smells and habits, and those links support the memory."
+    }, {
+      "label" : "C",
+      "text" : "Stress makes matters worse. At a party we are often planning our own reply while a stranger introduces herself, so the name is never properly stored. What feels like forgetting is really a failure of attention."
+    }, {
+      "label" : "D",
+      "text" : "Simple habits help. Repeating the name aloud within a minute gives the brain a second chance, and linking it to a picture gives it something to hold. Reviewing new names before sleep is also effective, because memories are strengthened overnight."
+    } ],
+    "groups" : [ {
+      "questionType" : "MATCHING_HEADINGS",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "Choose the correct heading for each paragraph.",
+      "firstNumber" : 14,
+      "lastNumber" : 17,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ {
+        "key" : "i",
+        "text" : "Why faces are easier than names"
+      }, {
+        "key" : "ii",
+        "text" : "How meaning supports memory"
+      }, {
+        "key" : "iii",
+        "text" : "A problem of attention"
+      }, {
+        "key" : "iv",
+        "text" : "Practical ways to remember"
+      }, {
+        "key" : "v",
+        "text" : "The stress of parties"
+      }, {
+        "key" : "vi",
+        "text" : "Sleep and health"
+      } ],
+      "questions" : [ {
+        "number" : 14,
+        "prompt" : "Paragraph A",
+        "options" : [ ],
+        "acceptedAnswers" : [ "i" ],
+        "explanation" : "EXPLANATION: the answer is i, because we learn that \"is an arbitrary label\".",
+        "evidenceQuote" : "is an arbitrary label",
+        "evidenceParagraph" : "A",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 15,
+        "prompt" : "Paragraph B",
+        "options" : [ ],
+        "acceptedAnswers" : [ "ii" ],
+        "explanation" : "EXPLANATION: the answer is ii, because we learn that \"those links support the memory\".",
+        "evidenceQuote" : "those links support the memory",
+        "evidenceParagraph" : "B",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 16,
+        "prompt" : "Paragraph C",
+        "options" : [ ],
+        "acceptedAnswers" : [ "iii" ],
+        "explanation" : "EXPLANATION: the answer is iii, because we learn that \"really a failure of attention\".",
+        "evidenceQuote" : "really a failure of attention",
+        "evidenceParagraph" : "C",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : {
+          "v" : "The party is only an example."
+        },
+        "anyOrderSet" : null
+      }, {
+        "number" : 17,
+        "prompt" : "Paragraph D",
+        "options" : [ ],
+        "acceptedAnswers" : [ "iv" ],
+        "explanation" : "EXPLANATION: the answer is iv, because we learn that \"Simple habits help.\".",
+        "evidenceQuote" : "Simple habits help.",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "MATCHING_INFORMATION",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "Which paragraph contains the following information?",
+      "firstNumber" : 18,
+      "lastNumber" : 20,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 18,
+        "prompt" : "a description of an experiment",
+        "options" : [ ],
+        "acceptedAnswers" : [ "B" ],
+        "explanation" : "EXPLANATION: the answer is B, because we learn that \"In one classroom experiment\".",
+        "evidenceQuote" : "In one classroom experiment",
+        "evidenceParagraph" : "B",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 19,
+        "prompt" : "the benefit of night-time rest",
+        "options" : [ ],
+        "acceptedAnswers" : [ "D" ],
+        "explanation" : "EXPLANATION: the answer is D, because we learn that \"memories are strengthened overnight\".",
+        "evidenceQuote" : "memories are strengthened overnight",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 20,
+        "prompt" : "where the brain keeps images of people",
+        "options" : [ ],
+        "acceptedAnswers" : [ "A" ],
+        "explanation" : "EXPLANATION: the answer is A, because we learn that \"an area devoted to vision\".",
+        "evidenceQuote" : "an area devoted to vision",
+        "evidenceParagraph" : "A",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "SUMMARY_COMPLETION",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "Complete the summary using the list of words.",
+      "firstNumber" : 21,
+      "lastNumber" : 23,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : "Names are {{21}}. Jobs create {{22}}. At parties we fail to pay {{23}}.",
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ {
+        "key" : "A",
+        "text" : "random"
+      }, {
+        "key" : "B",
+        "text" : "attention"
+      }, {
+        "key" : "C",
+        "text" : "associations"
+      }, {
+        "key" : "D",
+        "text" : "money"
+      }, {
+        "key" : "E",
+        "text" : "long"
+      } ],
+      "questions" : [ {
+        "number" : 21,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "A" ],
+        "explanation" : "EXPLANATION: the answer is A, because we learn that \"an arbitrary label\".",
+        "evidenceQuote" : "an arbitrary label",
+        "evidenceParagraph" : "A",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 22,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "C" ],
+        "explanation" : "EXPLANATION: the answer is C, because we learn that \"A job suggests images, smells and habits\".",
+        "evidenceQuote" : "A job suggests images, smells and habits",
+        "evidenceParagraph" : "B",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 23,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "B" ],
+        "explanation" : "EXPLANATION: the answer is B, because we learn that \"a failure of attention\".",
+        "evidenceQuote" : "a failure of attention",
+        "evidenceParagraph" : "C",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "SENTENCE_COMPLETION",
+      "answerFormat" : "TEXT",
+      "instructions" : "Write ONE WORD ONLY.",
+      "firstNumber" : 24,
+      "lastNumber" : 26,
+      "optionReuse" : false,
+      "maxWords" : 1,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 24,
+        "prompt" : "Say the name aloud within a ____.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "minute" ],
+        "explanation" : "EXPLANATION: the answer is minute, because we learn that \"aloud within a minute\".",
+        "evidenceQuote" : "aloud within a minute",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 25,
+        "prompt" : "Connect the name to a ____.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "picture" ],
+        "explanation" : "EXPLANATION: the answer is picture, because we learn that \"linking it to a picture\".",
+        "evidenceQuote" : "linking it to a picture",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 26,
+        "prompt" : "Memories become stronger ____.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "overnight" ],
+        "explanation" : "EXPLANATION: the answer is overnight, because we learn that \"strengthened overnight\".",
+        "evidenceQuote" : "strengthened overnight",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    } ]
+  }, {
+    "title" : "Should museums charge?",
+    "audioUrl" : null,
+    "transcript" : null,
+    "paragraphs" : [ {
+      "label" : "A",
+      "text" : "Free museums are one of the great achievements of modern cities, and I believe they should stay free. A ticket price, however small, tells some families that culture is not for them. Visitor numbers at the Marlow Museum fell by a third after it introduced charges."
+    }, {
+      "label" : "B",
+      "text" : "Critics reply that nothing is truly free. The economist Ida Brandt argues that taxpayers who never visit are paying for those who do. The curator Tom Okoro says that charging for special exhibitions alone can cover most costs. For the architect Lena Voss, the building matters more than the price."
+    }, {
+      "label" : "C",
+      "text" : "Money is not the only way to measure value. A child who returns ten times learns to look slowly. A tourist who has paid once tends to rush. This is why repeat visits should be counted, not just total visitors."
+    }, {
+      "label" : "D",
+      "text" : "The Marlow Museum has since changed its system. Visitors enter through a glass hall, leave their bags in a locker, and then collect a free map. Entry costs nothing, but a temporary show costs eight pounds. In the hall stands a water clock: a tank releases water onto a copper wheel, which turns the hands."
+    } ],
+    "groups" : [ {
+      "questionType" : "YES_NO_NOT_GIVEN",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "Do the statements agree with the writer's views?",
+      "firstNumber" : 27,
+      "lastNumber" : 29,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 27,
+        "prompt" : "Museums ought to be free.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "YES" ],
+        "explanation" : "EXPLANATION: the answer is YES, because we learn that \"I believe they should stay free\".",
+        "evidenceQuote" : "I believe they should stay free",
+        "evidenceParagraph" : "A",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 28,
+        "prompt" : "Total visitor numbers are the best measure.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "NO" ],
+        "explanation" : "EXPLANATION: the answer is NO, because we learn that \"repeat visits should be counted, not just total visitors\".",
+        "evidenceQuote" : "repeat visits should be counted, not just total visitors",
+        "evidenceParagraph" : "C",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 29,
+        "prompt" : "Most museums are badly designed.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "NOT GIVEN" ],
+        "explanation" : "EXPLANATION: the answer is NOT GIVEN, because we learn that \"the building matters more than the price\".",
+        "evidenceQuote" : "the building matters more than the price",
+        "evidenceParagraph" : "B",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "MATCHING_FEATURES",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "Match each statement with the correct person.",
+      "firstNumber" : 30,
+      "lastNumber" : 32,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ {
+        "key" : "A",
+        "text" : "Ida Brandt"
+      }, {
+        "key" : "B",
+        "text" : "Tom Okoro"
+      }, {
+        "key" : "C",
+        "text" : "Lena Voss"
+      }, {
+        "key" : "D",
+        "text" : "The writer"
+      } ],
+      "questions" : [ {
+        "number" : 30,
+        "prompt" : "Some people fund a service they never use.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "A" ],
+        "explanation" : "EXPLANATION: the answer is A, because we learn that \"taxpayers who never visit are paying\".",
+        "evidenceQuote" : "taxpayers who never visit are paying",
+        "evidenceParagraph" : "B",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 31,
+        "prompt" : "Charging for some events may be enough.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "B" ],
+        "explanation" : "EXPLANATION: the answer is B, because we learn that \"charging for special exhibitions alone can cover most costs\".",
+        "evidenceQuote" : "charging for special exhibitions alone can cover most costs",
+        "evidenceParagraph" : "B",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 32,
+        "prompt" : "Design is more important than cost.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "C" ],
+        "explanation" : "EXPLANATION: the answer is C, because we learn that \"the building matters more than the price\".",
+        "evidenceQuote" : "the building matters more than the price",
+        "evidenceParagraph" : "B",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "MATCHING_SENTENCE_ENDINGS",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "Complete each sentence with the correct ending.",
+      "firstNumber" : 33,
+      "lastNumber" : 35,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ {
+        "key" : "A",
+        "text" : "is likely to hurry."
+      }, {
+        "key" : "B",
+        "text" : "dropped when tickets were introduced."
+      }, {
+        "key" : "C",
+        "text" : "asks for a guide."
+      }, {
+        "key" : "D",
+        "text" : "learns to look carefully."
+      }, {
+        "key" : "E",
+        "text" : "complains about the price."
+      } ],
+      "questions" : [ {
+        "number" : 33,
+        "prompt" : "Visitor numbers at the Marlow Museum",
+        "options" : [ ],
+        "acceptedAnswers" : [ "B" ],
+        "explanation" : "EXPLANATION: the answer is B, because we learn that \"fell by a third after it introduced charges\".",
+        "evidenceQuote" : "fell by a third after it introduced charges",
+        "evidenceParagraph" : "A",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 34,
+        "prompt" : "A child who visits often",
+        "options" : [ ],
+        "acceptedAnswers" : [ "D" ],
+        "explanation" : "EXPLANATION: the answer is D, because we learn that \"learns to look slowly\".",
+        "evidenceQuote" : "learns to look slowly",
+        "evidenceParagraph" : "C",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 35,
+        "prompt" : "A tourist who pays once",
+        "options" : [ ],
+        "acceptedAnswers" : [ "A" ],
+        "explanation" : "EXPLANATION: the answer is A, because we learn that \"tends to rush\".",
+        "evidenceQuote" : "tends to rush",
+        "evidenceParagraph" : "C",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "TABLE_COMPLETION",
+      "answerFormat" : "TEXT",
+      "instructions" : "Write NO MORE THAN TWO WORDS AND/OR A NUMBER.",
+      "firstNumber" : 36,
+      "lastNumber" : 37,
+      "optionReuse" : false,
+      "maxWords" : 2,
+      "numberAllowed" : true,
+      "imageUrl" : null,
+      "template" : "| Item | Price |\n|---|---|\n| Entry | {{36}} |\n| Temporary show | {{37}} |",
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 36,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "nothing" ],
+        "explanation" : "EXPLANATION: the answer is nothing, because we learn that \"Entry costs nothing\".",
+        "evidenceQuote" : "Entry costs nothing",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 37,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "eight pounds", "£8", "8 pounds" ],
+        "explanation" : "EXPLANATION: the answer is eight pounds, because we learn that \"a temporary show costs eight pounds\".",
+        "evidenceQuote" : "a temporary show costs eight pounds",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "FLOW_CHART_COMPLETION",
+      "answerFormat" : "TEXT",
+      "instructions" : "Write NO MORE THAN TWO WORDS.",
+      "firstNumber" : 38,
+      "lastNumber" : 39,
+      "optionReuse" : false,
+      "maxWords" : 2,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : "Enter the hall\n-> put bags in {{38}}\n-> collect {{39}}",
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 38,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "(a) locker" ],
+        "explanation" : "EXPLANATION: the answer is (a) locker, because we learn that \"leave their bags in a locker\".",
+        "evidenceQuote" : "leave their bags in a locker",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 39,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "(free) map" ],
+        "explanation" : "EXPLANATION: the answer is (free) map, because we learn that \"collect a free map\".",
+        "evidenceQuote" : "collect a free map",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "DIAGRAM_LABEL_COMPLETION",
+      "answerFormat" : "TEXT",
+      "instructions" : "Label the diagram. Write NO MORE THAN TWO WORDS.",
+      "firstNumber" : 40,
+      "lastNumber" : 40,
+      "optionReuse" : false,
+      "maxWords" : 2,
+      "numberAllowed" : false,
+      "imageUrl" : "https://cdn.example.com/water-clock.png",
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 40,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "copper wheel" ],
+        "explanation" : "EXPLANATION: the answer is copper wheel, because we learn that \"releases water onto a copper wheel\".",
+        "evidenceQuote" : "releases water onto a copper wheel",
+        "evidenceParagraph" : "D",
+        "evidenceStart" : null,
+        "evidenceEnd" : null,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    } ]
+  } ]
+}
