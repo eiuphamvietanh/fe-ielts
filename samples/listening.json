@@ -1,0 +1,778 @@
+{
+  "title" : "Sample Listening Test",
+  "skill" : "LISTENING",
+  "sections" : [ {
+    "title" : "Hiring a bike",
+    "audioUrl" : "https://cdn.example.com/Hiring-a-bike.mp3",
+    "transcript" : "Agent: Good morning, Harbour Bikes. Caller: Hi, I'd like to rent a bike. My name is Dana Whitlock. Agent: And your postcode? Caller: It's LN4 7QT. Agent: When do you need it? Caller: From the fourteenth of May. No, sorry, the fifteenth of May. Agent: The green bikes have all gone, but we have a grey one. Caller: Grey is fine. I'll bring a helmet and gloves. Agent: You can collect it from the kiosk or the boat house. The deposit is two hundred pounds, and we close at half past six.",
+    "paragraphs" : [ ],
+    "groups" : [ {
+      "questionType" : "FORM_COMPLETION",
+      "answerFormat" : "TEXT",
+      "instructions" : "Complete the form. Write NO MORE THAN TWO WORDS AND/OR A NUMBER.",
+      "firstNumber" : 1,
+      "lastNumber" : 6,
+      "optionReuse" : false,
+      "maxWords" : 2,
+      "numberAllowed" : true,
+      "imageUrl" : null,
+      "template" : "Surname: {{1}}\nPostcode: {{2}}\nStart: {{3}}\nColour: {{4}}\nWill bring: {{5}} and {{6}}",
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 1,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "Whitlock" ],
+        "explanation" : "EXPLANATION: the answer is Whitlock, because we learn that \"My name is Dana Whitlock.\".",
+        "evidenceQuote" : "My name is Dana Whitlock.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 10,
+        "evidenceEnd" : 13,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 2,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "LN4 7QT", "LN47QT" ],
+        "explanation" : "EXPLANATION: the answer is LN4 7QT, because we learn that \"It's LN4 7QT.\".",
+        "evidenceQuote" : "It's LN4 7QT.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 15,
+        "evidenceEnd" : 18,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 3,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "15 May", "15th May", "May 15" ],
+        "explanation" : "EXPLANATION: the answer is 15 May, because we learn that \"No, sorry, the fifteenth of May.\".",
+        "evidenceQuote" : "No, sorry, the fifteenth of May.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 20,
+        "evidenceEnd" : 23,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 4,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "grey", "gray" ],
+        "explanation" : "EXPLANATION: the answer is grey, because we learn that \"we have a grey one\".",
+        "evidenceQuote" : "we have a grey one",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 30,
+        "evidenceEnd" : 33,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 5,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "(a) helmet" ],
+        "explanation" : "EXPLANATION: the answer is (a) helmet, because we learn that \"I'll bring a helmet and gloves.\".",
+        "evidenceQuote" : "I'll bring a helmet and gloves.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 35,
+        "evidenceEnd" : 38,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : 1
+      }, {
+        "number" : 6,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "gloves" ],
+        "explanation" : "EXPLANATION: the answer is gloves, because we learn that \"I'll bring a helmet and gloves.\".",
+        "evidenceQuote" : "I'll bring a helmet and gloves.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 35,
+        "evidenceEnd" : 38,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : 1
+      } ]
+    }, {
+      "questionType" : "SHORT_ANSWER",
+      "answerFormat" : "TEXT",
+      "instructions" : "Write NO MORE THAN TWO WORDS.",
+      "firstNumber" : 7,
+      "lastNumber" : 8,
+      "optionReuse" : false,
+      "maxWords" : 2,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 7,
+        "prompt" : "Name TWO places to collect the bike.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "(the) kiosk" ],
+        "explanation" : "EXPLANATION: the answer is (the) kiosk, because we learn that \"the kiosk or the boat house\".",
+        "evidenceQuote" : "the kiosk or the boat house",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 40,
+        "evidenceEnd" : 43,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : 1
+      }, {
+        "number" : 8,
+        "prompt" : "Name TWO places to collect the bike.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "boat(-)house", "boathouse" ],
+        "explanation" : "EXPLANATION: the answer is boat(-)house, because we learn that \"the kiosk or the boat house\".",
+        "evidenceQuote" : "the kiosk or the boat house",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 40,
+        "evidenceEnd" : 43,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : 1
+      } ]
+    }, {
+      "questionType" : "NOTE_COMPLETION",
+      "answerFormat" : "TEXT",
+      "instructions" : "Write NO MORE THAN TWO WORDS AND/OR A NUMBER.",
+      "firstNumber" : 9,
+      "lastNumber" : 10,
+      "optionReuse" : false,
+      "maxWords" : 2,
+      "numberAllowed" : true,
+      "imageUrl" : null,
+      "template" : "Deposit: £{{9}}\nCloses: {{10}}",
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 9,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "200", "two hundred" ],
+        "explanation" : "EXPLANATION: the answer is 200, because we learn that \"The deposit is two hundred pounds\".",
+        "evidenceQuote" : "The deposit is two hundred pounds",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 50,
+        "evidenceEnd" : 53,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 10,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "half past six", "6.30", "6:30" ],
+        "explanation" : "EXPLANATION: the answer is half past six, because we learn that \"we close at half past six\".",
+        "evidenceQuote" : "we close at half past six",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 55,
+        "evidenceEnd" : 58,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    } ]
+  }, {
+    "title" : "Orchard Farm",
+    "audioUrl" : "https://cdn.example.com/Orchard-Farm.mp3",
+    "transcript" : "Welcome to Orchard Farm. You are standing at the main gate. The cafe is immediately on your left. Walk straight ahead and you reach the pond. The shop is to the right of the pond, and behind the shop is the barn. The car park is at the far end of the path. We used to open every day, but now we open only at weekends. Children love the goats, although the rabbits are the most popular animals. Tickets are cheaper online than at the gate. Please bring boots because the paths get muddy, and bring a picnic if the cafe is full.",
+    "paragraphs" : [ ],
+    "groups" : [ {
+      "questionType" : "PLAN_MAP_DIAGRAM_LABELLING",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "Write the correct letter, A-G.",
+      "firstNumber" : 11,
+      "lastNumber" : 15,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : "https://cdn.example.com/farm.png",
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ {
+        "key" : "A",
+        "text" : null
+      }, {
+        "key" : "B",
+        "text" : null
+      }, {
+        "key" : "C",
+        "text" : null
+      }, {
+        "key" : "D",
+        "text" : null
+      }, {
+        "key" : "E",
+        "text" : null
+      }, {
+        "key" : "F",
+        "text" : null
+      }, {
+        "key" : "G",
+        "text" : null
+      } ],
+      "questions" : [ {
+        "number" : 11,
+        "prompt" : "cafe",
+        "options" : [ ],
+        "acceptedAnswers" : [ "C" ],
+        "explanation" : "EXPLANATION: the answer is C, because we learn that \"The cafe is immediately on your left.\".",
+        "evidenceQuote" : "The cafe is immediately on your left.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 5,
+        "evidenceEnd" : 8,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 12,
+        "prompt" : "pond",
+        "options" : [ ],
+        "acceptedAnswers" : [ "D" ],
+        "explanation" : "EXPLANATION: the answer is D, because we learn that \"Walk straight ahead and you reach the pond.\".",
+        "evidenceQuote" : "Walk straight ahead and you reach the pond.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 9,
+        "evidenceEnd" : 12,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 13,
+        "prompt" : "shop",
+        "options" : [ ],
+        "acceptedAnswers" : [ "A" ],
+        "explanation" : "EXPLANATION: the answer is A, because we learn that \"The shop is to the right of the pond\".",
+        "evidenceQuote" : "The shop is to the right of the pond",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 12,
+        "evidenceEnd" : 15,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 14,
+        "prompt" : "barn",
+        "options" : [ ],
+        "acceptedAnswers" : [ "F" ],
+        "explanation" : "EXPLANATION: the answer is F, because we learn that \"behind the shop is the barn\".",
+        "evidenceQuote" : "behind the shop is the barn",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 15,
+        "evidenceEnd" : 18,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 15,
+        "prompt" : "car park",
+        "options" : [ ],
+        "acceptedAnswers" : [ "B" ],
+        "explanation" : "EXPLANATION: the answer is B, because we learn that \"The car park is at the far end of the path.\".",
+        "evidenceQuote" : "The car park is at the far end of the path.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 18,
+        "evidenceEnd" : 21,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "MULTIPLE_CHOICE",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "Choose the correct letter, A, B or C.",
+      "firstNumber" : 16,
+      "lastNumber" : 18,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 16,
+        "prompt" : "The farm is now open",
+        "options" : [ {
+          "key" : "A",
+          "text" : "every day"
+        }, {
+          "key" : "B",
+          "text" : "at weekends"
+        }, {
+          "key" : "C",
+          "text" : "in summer"
+        } ],
+        "acceptedAnswers" : [ "B" ],
+        "explanation" : "EXPLANATION: the answer is B, because we learn that \"now we open only at weekends\".",
+        "evidenceQuote" : "now we open only at weekends",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 22,
+        "evidenceEnd" : 25,
+        "wrongOptionReasons" : {
+          "A" : "That was true in the past."
+        },
+        "anyOrderSet" : null
+      }, {
+        "number" : 17,
+        "prompt" : "The most popular animals are the",
+        "options" : [ {
+          "key" : "A",
+          "text" : "goats"
+        }, {
+          "key" : "B",
+          "text" : "rabbits"
+        }, {
+          "key" : "C",
+          "text" : "ducks"
+        } ],
+        "acceptedAnswers" : [ "B" ],
+        "explanation" : "EXPLANATION: the answer is B, because we learn that \"the rabbits are the most popular animals\".",
+        "evidenceQuote" : "the rabbits are the most popular animals",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 27,
+        "evidenceEnd" : 30,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 18,
+        "prompt" : "Tickets cost less",
+        "options" : [ {
+          "key" : "A",
+          "text" : "at the gate"
+        }, {
+          "key" : "B",
+          "text" : "in the shop"
+        }, {
+          "key" : "C",
+          "text" : "online"
+        } ],
+        "acceptedAnswers" : [ "C" ],
+        "explanation" : "EXPLANATION: the answer is C, because we learn that \"Tickets are cheaper online\".",
+        "evidenceQuote" : "Tickets are cheaper online",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 31,
+        "evidenceEnd" : 34,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "MULTIPLE_CHOICE",
+      "answerFormat" : "MULTI_CHOICE",
+      "instructions" : "Choose TWO letters, A-E.",
+      "firstNumber" : 19,
+      "lastNumber" : 20,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ {
+        "key" : "A",
+        "text" : "Boots"
+      }, {
+        "key" : "B",
+        "text" : "An umbrella"
+      }, {
+        "key" : "C",
+        "text" : "A picnic"
+      }, {
+        "key" : "D",
+        "text" : "A dog"
+      }, {
+        "key" : "E",
+        "text" : "A map"
+      } ],
+      "questions" : [ {
+        "number" : 19,
+        "prompt" : "Which TWO things should visitors bring?",
+        "options" : [ ],
+        "acceptedAnswers" : [ "A" ],
+        "explanation" : "EXPLANATION: the answer is A, because we learn that \"Please bring boots\".",
+        "evidenceQuote" : "Please bring boots",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 36,
+        "evidenceEnd" : 39,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 20,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "C" ],
+        "explanation" : "EXPLANATION: the answer is C, because we learn that \"bring a picnic if the cafe is full\".",
+        "evidenceQuote" : "bring a picnic if the cafe is full",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 39,
+        "evidenceEnd" : 42,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    } ]
+  }, {
+    "title" : "Planning a presentation",
+    "audioUrl" : "https://cdn.example.com/Planning-a-presentation.mp3",
+    "transcript" : "Tutor: How is the presentation going? Maya: I have finished the introduction. Leo: I still need to redo the survey. Maya: And the charts? Leo: They're finished too. Maya: I think we should drop the interviews completely. Leo: Agreed. The conclusion needs rewriting as well. Tutor: Remember the process. First collect the data, then clean it, and finally share the results. Maya: Our sample was small, so we should say so. Leo: And the deadline is Friday.",
+    "paragraphs" : [ ],
+    "groups" : [ {
+      "questionType" : "MATCHING",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "What is said about each part? You may choose any letter more than once.",
+      "firstNumber" : 21,
+      "lastNumber" : 25,
+      "optionReuse" : true,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ {
+        "key" : "A",
+        "text" : "It is finished."
+      }, {
+        "key" : "B",
+        "text" : "It must be done again."
+      }, {
+        "key" : "C",
+        "text" : "It will be removed."
+      } ],
+      "questions" : [ {
+        "number" : 21,
+        "prompt" : "introduction",
+        "options" : [ ],
+        "acceptedAnswers" : [ "A" ],
+        "explanation" : "EXPLANATION: the answer is A, because we learn that \"I have finished the introduction.\".",
+        "evidenceQuote" : "I have finished the introduction.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 5,
+        "evidenceEnd" : 8,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 22,
+        "prompt" : "survey",
+        "options" : [ ],
+        "acceptedAnswers" : [ "B" ],
+        "explanation" : "EXPLANATION: the answer is B, because we learn that \"I still need to redo the survey.\".",
+        "evidenceQuote" : "I still need to redo the survey.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 9,
+        "evidenceEnd" : 12,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 23,
+        "prompt" : "charts",
+        "options" : [ ],
+        "acceptedAnswers" : [ "A" ],
+        "explanation" : "EXPLANATION: the answer is A, because we learn that \"They're finished too.\".",
+        "evidenceQuote" : "They're finished too.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 13,
+        "evidenceEnd" : 16,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 24,
+        "prompt" : "interviews",
+        "options" : [ ],
+        "acceptedAnswers" : [ "C" ],
+        "explanation" : "EXPLANATION: the answer is C, because we learn that \"we should drop the interviews completely\".",
+        "evidenceQuote" : "we should drop the interviews completely",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 17,
+        "evidenceEnd" : 20,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 25,
+        "prompt" : "conclusion",
+        "options" : [ ],
+        "acceptedAnswers" : [ "B" ],
+        "explanation" : "EXPLANATION: the answer is B, because we learn that \"The conclusion needs rewriting as well.\".",
+        "evidenceQuote" : "The conclusion needs rewriting as well.",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 21,
+        "evidenceEnd" : 24,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "FLOW_CHART_COMPLETION",
+      "answerFormat" : "SINGLE_CHOICE",
+      "instructions" : "Choose the correct letter, A-E.",
+      "firstNumber" : 26,
+      "lastNumber" : 28,
+      "optionReuse" : false,
+      "maxWords" : null,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : "{{26}} the data -> {{27}} it -> {{28}} the results",
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ {
+        "key" : "A",
+        "text" : "clean"
+      }, {
+        "key" : "B",
+        "text" : "share"
+      }, {
+        "key" : "C",
+        "text" : "collect"
+      }, {
+        "key" : "D",
+        "text" : "print"
+      }, {
+        "key" : "E",
+        "text" : "sort"
+      } ],
+      "questions" : [ {
+        "number" : 26,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "C" ],
+        "explanation" : "EXPLANATION: the answer is C, because we learn that \"First collect the data\".",
+        "evidenceQuote" : "First collect the data",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 26,
+        "evidenceEnd" : 29,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 27,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "A" ],
+        "explanation" : "EXPLANATION: the answer is A, because we learn that \"then clean it\".",
+        "evidenceQuote" : "then clean it",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 28,
+        "evidenceEnd" : 31,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 28,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "B" ],
+        "explanation" : "EXPLANATION: the answer is B, because we learn that \"finally share the results\".",
+        "evidenceQuote" : "finally share the results",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 30,
+        "evidenceEnd" : 33,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "SENTENCE_COMPLETION",
+      "answerFormat" : "TEXT",
+      "instructions" : "Write ONE WORD ONLY.",
+      "firstNumber" : 29,
+      "lastNumber" : 30,
+      "optionReuse" : false,
+      "maxWords" : 1,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : null,
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 29,
+        "prompt" : "They will say that their sample was ____.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "small" ],
+        "explanation" : "EXPLANATION: the answer is small, because we learn that \"Our sample was small\".",
+        "evidenceQuote" : "Our sample was small",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 34,
+        "evidenceEnd" : 37,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 30,
+        "prompt" : "The work is due on ____.",
+        "options" : [ ],
+        "acceptedAnswers" : [ "Friday" ],
+        "explanation" : "EXPLANATION: the answer is Friday, because we learn that \"the deadline is Friday\".",
+        "evidenceQuote" : "the deadline is Friday",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 38,
+        "evidenceEnd" : 41,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    } ]
+  }, {
+    "title" : "A short history of salt",
+    "audioUrl" : "https://cdn.example.com/A-short-history-of-salt.mp3",
+    "transcript" : "Today we look at the history of salt. In ancient times salt was used to preserve fish. Roads were built to carry it, and towns grew beside those roads. Governments soon saw a chance to collect tax. In the north, salt came from the sea, while in the south it came from mines. The northern method needed sunlight; the southern method needed timber. By 1850 the price had fallen because of railways. Today most salt is used by the chemical industry. The colour of sea salt depends on the minerals in it.",
+    "paragraphs" : [ ],
+    "groups" : [ {
+      "questionType" : "NOTE_COMPLETION",
+      "answerFormat" : "TEXT",
+      "instructions" : "Write ONE WORD ONLY.",
+      "firstNumber" : 31,
+      "lastNumber" : 34,
+      "optionReuse" : false,
+      "maxWords" : 1,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : "Preserved {{31}}\nTransport: {{32}}\nGrowth of {{33}}\nState income: {{34}}",
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 31,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "fish" ],
+        "explanation" : "EXPLANATION: the answer is fish, because we learn that \"salt was used to preserve fish\".",
+        "evidenceQuote" : "salt was used to preserve fish",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 5,
+        "evidenceEnd" : 8,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 32,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "road(s)" ],
+        "explanation" : "EXPLANATION: the answer is road(s), because we learn that \"Roads were built to carry it\".",
+        "evidenceQuote" : "Roads were built to carry it",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 9,
+        "evidenceEnd" : 12,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 33,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "towns" ],
+        "explanation" : "EXPLANATION: the answer is towns, because we learn that \"towns grew beside those roads\".",
+        "evidenceQuote" : "towns grew beside those roads",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 11,
+        "evidenceEnd" : 14,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 34,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "tax", "taxes" ],
+        "explanation" : "EXPLANATION: the answer is tax, because we learn that \"a chance to collect tax\".",
+        "evidenceQuote" : "a chance to collect tax",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 15,
+        "evidenceEnd" : 18,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "TABLE_COMPLETION",
+      "answerFormat" : "TEXT",
+      "instructions" : "Write ONE WORD ONLY.",
+      "firstNumber" : 35,
+      "lastNumber" : 37,
+      "optionReuse" : false,
+      "maxWords" : 1,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : "| | Source | Needed |\n|---|---|---|\n| North | {{35}} | {{36}} |\n| South | mines | {{37}} |",
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 35,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "sea" ],
+        "explanation" : "EXPLANATION: the answer is sea, because we learn that \"salt came from the sea\".",
+        "evidenceQuote" : "salt came from the sea",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 20,
+        "evidenceEnd" : 23,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 36,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "sunlight" ],
+        "explanation" : "EXPLANATION: the answer is sunlight, because we learn that \"The northern method needed sunlight\".",
+        "evidenceQuote" : "The northern method needed sunlight",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 25,
+        "evidenceEnd" : 28,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 37,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "timber" ],
+        "explanation" : "EXPLANATION: the answer is timber, because we learn that \"the southern method needed timber\".",
+        "evidenceQuote" : "the southern method needed timber",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 28,
+        "evidenceEnd" : 31,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    }, {
+      "questionType" : "SUMMARY_COMPLETION",
+      "answerFormat" : "TEXT",
+      "instructions" : "Write ONE WORD ONLY.",
+      "firstNumber" : 38,
+      "lastNumber" : 40,
+      "optionReuse" : false,
+      "maxWords" : 1,
+      "numberAllowed" : false,
+      "imageUrl" : null,
+      "template" : "Prices fell because of {{38}}. The {{39}} industry uses most salt. {{40}} affect its colour.",
+      "audioStart" : null,
+      "audioEnd" : null,
+      "options" : [ ],
+      "questions" : [ {
+        "number" : 38,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "railways", "railroads" ],
+        "explanation" : "EXPLANATION: the answer is railways, because we learn that \"the price had fallen because of railways\".",
+        "evidenceQuote" : "the price had fallen because of railways",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 32,
+        "evidenceEnd" : 35,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 39,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "chemical" ],
+        "explanation" : "EXPLANATION: the answer is chemical, because we learn that \"used by the chemical industry\".",
+        "evidenceQuote" : "used by the chemical industry",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 36,
+        "evidenceEnd" : 39,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      }, {
+        "number" : 40,
+        "prompt" : null,
+        "options" : [ ],
+        "acceptedAnswers" : [ "minerals" ],
+        "explanation" : "EXPLANATION: the answer is minerals, because we learn that \"depends on the minerals in it\".",
+        "evidenceQuote" : "depends on the minerals in it",
+        "evidenceParagraph" : null,
+        "evidenceStart" : 40,
+        "evidenceEnd" : 43,
+        "wrongOptionReasons" : { },
+        "anyOrderSet" : null
+      } ]
+    } ]
+  } ]
+}
